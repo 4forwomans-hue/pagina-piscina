@@ -7,6 +7,17 @@
 <meta name="claude:search" content="Página de vendas mobile de um guia digital com fichas para limpar piscina inflável sem esvaziar. Tem mini vídeo no topo, antes e depois arrastável, calculadora de litros, carrosséis das fichas e dos bônus, dois planos com cronômetro e FAQ. Visual infantil colorido em azul e amarelo, estilo landing page de infoproduto.">
 <meta name="description" content="Fichas no celular que mostram como deixar a piscininha inflável limpinha as férias inteiras, sem esvaziar. Só com mangueira, vassoura e 2 produtos de mercado.">
 <meta name="theme-color" content="#18a7e0">
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1194349636614040');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Piscina Limpinha',content_type:'product',value:27.90,currency:'BRL'});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1194349636614040&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -555,6 +566,22 @@ document.querySelectorAll('[data-upsell]').forEach(a => a.addEventListener('clic
 document.querySelectorAll('a[href="#planos"]').forEach(a => a.addEventListener('click', () => ev('botao_ver_planos')));
 let viuPlanos = false;
 new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !viuPlanos) { viuPlanos = true; ev('viu_planos'); } })).observe(document.getElementById('planos'));
+
+
+// Meta Pixel: InitiateCheckout no clique de cada botão de checkout (espera 300 ms antes de ir)
+const PLANOS = {
+  basico:   { value: 27.90, content_name: 'Piscina Limpinha - Básico' },
+  completo: { value: 37.90, content_name: 'Piscina Limpinha - Completo' },
+  upgrade:  { value: 29.90, content_name: 'Piscina Limpinha - Completo (pop-up do Básico)' },
+  saida:    { value: 19.90, content_name: 'Piscina Limpinha - Completo (pop-up de saída)' }
+};
+document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', e => {
+  const p = PLANOS[a.dataset.checkout]; if (!p) return;
+  e.preventDefault();
+  try { window.fbq && fbq('track', 'InitiateCheckout', { value: p.value, currency: 'BRL', content_name: p.content_name, content_type: 'product' }); } catch (err) {}
+  const destino = a.href;
+  setTimeout(() => { location.href = destino; }, 300);
+}));
 
 // links internos (#planos etc.) rolam a página sem mudar o endereço, para não confundir com o "voltar"
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
