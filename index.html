@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>+30 Fichas da Piscina Limpinha · sem esvaziar, sem filtro, sem aspirador</title>
+<meta name="claude:search" content="Página de vendas mobile de um guia digital com fichas para limpar piscina inflável sem esvaziar. Tem mini vídeo no topo, antes e depois arrastável, calculadora de litros, carrosséis das fichas e dos bônus, dois planos com cronômetro e FAQ. Visual infantil colorido em azul e amarelo, estilo landing page de infoproduto.">
+<meta name="description" content="Fichas no celular que mostram como deixar a piscininha inflável limpinha as férias inteiras, sem esvaziar. Só com mangueira, vassoura e 2 produtos de mercado.">
+<meta name="theme-color" content="#18a7e0">
+<style>
+@font-face{font-family:F;src:url(fonts/fredoka-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:F;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:F;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--azul:#18a7e0;--azul-esc:#0d7fae;--tinta:#123047;--amarelo:#ffd23f;--coral:#ff5b5b;--verde:#2fbf71;--laranja:#ff8a3d;--roxo:#a66cff;--ceu:#e9f8ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:F,system-ui,sans-serif;color:var(--tinta);background:#fff;line-height:1.45;font-size:18px;overflow-x:hidden}
+img{max-width:100%;display:block}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px}
+section{padding:44px 0;position:relative}
+h2{font-size:30px;line-height:1.1;font-weight:700;text-align:center;margin-bottom:12px}
+h2 em,h1 em{font-style:normal;color:var(--coral)}
+.kick{display:block;text-align:center;font-weight:700;font-size:14px;letter-spacing:1px;color:var(--azul);margin-bottom:6px}
+.lead{text-align:center;color:#3b5d75;font-size:18px;margin-bottom:22px}
+.azulbg{background:var(--ceu)}
+.onda{position:absolute;left:0;right:0;height:26px;background:radial-gradient(circle at 13px -6px,transparent 15px,var(--ceu) 16px) 0 0/26px 26px repeat-x}
+/* TOPO com cronômetro */
+.topbar{position:sticky;top:0;z-index:60;background:var(--coral);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:8px 10px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.relogio{display:inline-flex;gap:4px}
+.relogio span{background:#fff;color:var(--coral);font-weight:700;border-radius:7px;padding:1px 6px;min-width:30px;font-variant-numeric:tabular-nums}
+/* HERO */
+.hero{background:var(--ceu) radial-gradient(circle at 90% 0,#fff6c9 0,#fff6c900 300px);padding:22px 0 30px;overflow:hidden}
+.pill{display:inline-block;background:var(--amarelo);color:#5a4300;font-weight:700;font-size:13px;padding:5px 14px;border-radius:30px;transform:rotate(-1.5deg)}
+h1{font-size:35px;line-height:1.06;font-weight:700;margin:12px 0 10px}
+h1 s{color:#7a93a6;text-decoration-thickness:4px;text-decoration-color:var(--coral)}
+h1 .ok{color:var(--verde);display:inline-block;animation:pula 2.4s ease-in-out infinite}
+@keyframes pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) rotate(-2deg)}}
+.sub{font-size:18px;color:#3b5d75}.sub b{color:var(--tinta)}
+.mock{position:relative;height:400px;margin:18px 0 4px}
+.mock img{position:absolute;width:55%;border-radius:16px;box-shadow:0 18px 34px #0b3d5c40;border:5px solid #fff}
+.mock .m1{left:-2%;top:44px;transform:rotate(-8deg);animation:flutua 5s ease-in-out infinite}
+.mock .m2{right:-2%;top:44px;transform:rotate(8deg);animation:flutua 5s ease-in-out -2.5s infinite}
+.mock .m3{left:22%;top:0;width:57%;z-index:2}
+@keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.sticker{position:absolute;z-index:3;right:0;bottom:14px;background:var(--amarelo);color:#5a4300;font-weight:700;font-size:16px;border-radius:50%;width:104px;height:104px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.05;transform:rotate(10deg);box-shadow:0 6px 0 #e0b000;animation:gira 6s ease-in-out infinite}
+@keyframes gira{0%,100%{transform:rotate(10deg) scale(1)}50%{transform:rotate(-4deg) scale(1.06)}}
+.bolha{position:absolute;border-radius:50%;background:#fff;opacity:.7;animation:sobe 9s linear infinite}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}20%{opacity:.7}to{transform:translateY(-420px);opacity:0}}
+.vsl{position:relative;margin:18px auto 4px;width:86%;aspect-ratio:9/16;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 34px #0b3d5c40;background:#0b3d5c}
+.vsl video{width:100%;height:100%;object-fit:cover;display:block}
+.som{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;border:0;background:var(--coral);color:#fff;font:inherit;font-weight:700;border-radius:22px;padding:16px 22px;box-shadow:0 6px 0 #c94040;animation:pulsa 1.4s infinite;display:flex;flex-direction:column;align-items:center;font-size:30px;line-height:1.1;cursor:pointer}
+.som b{font-size:20px}.som small{font-size:13px;font-weight:400}
+.vsl.tocando .som{display:none}
+/* BOTÕES piscando */
+.btn{position:relative;overflow:hidden;display:block;text-align:center;background:var(--verde);color:#fff;text-decoration:none;font-weight:700;font-size:21px;padding:16px 16px 12px;border-radius:18px;box-shadow:0 6px 0 #1f8f52;margin:16px 0 8px;animation:pulsa 1.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,#fff0,#ffffff80,#fff0);animation:brilho 2.6s ease-in-out infinite}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes brilho{0%{left:-60%}55%,100%{left:130%}}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #1f8f52;animation:none}
+.btn small{display:block;font-weight:400;font-size:14px;opacity:.95;margin-top:2px}
+.btn.azul{background:var(--azul);box-shadow:0 6px 0 var(--azul-esc)}
+.mini{text-align:center;font-size:13px;color:#5b7a8f;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+/* NÚMEROS */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:20px;box-shadow:0 6px 0 #cfe9f5;margin-top:18px;overflow:hidden}
+.nums div{text-align:center;padding:12px 2px;border-right:2px dashed #e3f2fa}.nums div:last-child{border:0}
+.nums b{display:block;font-size:26px;color:var(--azul);line-height:1}
+.nums small{font-size:12px;color:#4b6a80;line-height:1.1;display:block;margin-top:4px}
+/* FAIXA rolando */
+.faixa{background:var(--azul);color:#fff;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;padding:11px 0;transform:rotate(-1.5deg) scale(1.03);margin:6px 0 0;box-shadow:0 6px 0 var(--azul-esc)}
+.faixa div{display:inline-block;animation:rola 22s linear infinite}
+.faixa span{margin:0 14px}
+@keyframes rola{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* DOR */
+.dor{display:grid;gap:12px}
+.dor div{background:#fff;border-radius:18px;padding:14px 16px 14px 62px;font-size:17px;position:relative;box-shadow:0 4px 0 #cfe9f5}
+.dor div:before{content:attr(data-e);position:absolute;left:14px;top:14px;font-size:32px}
+.dor b{display:block;font-size:19px}
+.virada{margin-top:18px;background:var(--tinta);color:#fff;border-radius:20px;padding:18px;text-align:center;font-size:20px;font-weight:600}
+.virada b{color:var(--amarelo)}
+/* ANTES/DEPOIS arrastável */
+.ad{position:relative;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 14px 30px #0b3d5c33;aspect-ratio:768/688;touch-action:pan-y;user-select:none;cursor:ew-resize}
+.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ad .antes{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.ad .linha{position:absolute;top:0;bottom:0;left:var(--p,50%);width:4px;background:#fff;transform:translateX(-50%)}
+.ad .puxa{position:absolute;top:50%;left:var(--p,50%);margin:-27px 0 0 -27px;width:54px;height:54px;border-radius:50%;background:#fff;box-shadow:0 4px 14px #0005;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--azul);font-weight:700;animation:pulsa 1.6s infinite}
+.ad .tag{position:absolute;top:12px;font-weight:700;color:#fff;padding:5px 12px;border-radius:30px;font-size:15px}
+.cap{font-size:13px;color:#8aa3b5;text-align:center;margin-top:8px}
+/* 4 SEGREDOS */
+.q4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.q4 div{background:#fff;border-radius:18px;padding:14px;text-align:center;box-shadow:0 4px 0 #cfe9f5;font-weight:600;font-size:17px;line-height:1.2}
+.q4 i{font-style:normal;font-size:34px;display:block;margin-bottom:4px}
+/* CALCULADORA */
+.calc{background:#fff;border-radius:24px;padding:18px;box-shadow:0 8px 0 #cfe9f5;border:3px solid var(--azul)}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;font:inherit;font-weight:600;font-size:16px;border:2px solid #cfe9f5;background:#fff;color:var(--tinta);border-radius:14px;padding:9px}
+.tabs button.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+.campo{margin:10px 0}
+.campo label{display:flex;justify-content:space-between;font-weight:600;font-size:16px}
+.campo output{color:var(--azul)}
+input[type=range]{width:100%;accent-color:var(--azul);height:30px}
+.res{text-align:center;background:var(--ceu);border-radius:18px;padding:14px;margin-top:8px}
+.res b{display:block;font-size:46px;color:var(--azul);line-height:1}
+.res small{font-size:15px;color:#3b5d75}
+/* CARROSSEL */
+.carrossel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 16px;margin:0 -18px;scrollbar-width:none}
+.carrossel::-webkit-scrollbar{display:none}
+.carrossel>*{flex:0 0 78%;scroll-snap-align:center}
+.carrossel img{border-radius:18px;box-shadow:0 10px 24px #0b3d5c2e;width:100%}
+.arraste{text-align:center;font-size:15px;color:var(--azul-esc);font-weight:600;animation:dedo 1.6s ease-in-out infinite}
+@keyframes dedo{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#cfe9f5;transition:.2s}
+.dots i.on{background:var(--azul);width:22px;border-radius:5px}
+/* KIT, PASSOS, PARTES */
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.kit div{background:#fff;border-radius:16px;padding:12px;font-weight:600;font-size:16px;box-shadow:0 4px 0 #cfe9f5}
+.foto{border-radius:22px;overflow:hidden;border:6px solid #fff;box-shadow:0 14px 30px #0b3d5c33}
+.passos{display:grid;gap:12px}
+.passos div{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 0 #cfe9f5}
+.passos span{flex:0 0 46px;height:46px;border-radius:50%;background:var(--azul);color:#fff;font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center}
+.passos div:nth-child(2) span{background:var(--laranja)}.passos div:nth-child(3) span{background:var(--verde)}
+.passos p{font-size:16px}.passos p b{font-size:19px}
+.partes{display:grid;gap:12px}
+.partes div{border-radius:18px;padding:14px 16px;background:#fff;border-left:8px solid var(--azul);box-shadow:0 3px 12px #0b3d5c14}
+.partes b{display:block;font-size:19px}.partes small{font-size:15px;color:#4b6a80}
+.conta{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.conta div{border-radius:20px;padding:16px;text-align:center}
+.conta .mal{background:#ffe9e9;border:3px dashed var(--coral)}
+.conta .bem{background:#e6f8ee;border:3px solid var(--verde)}
+.conta b{display:block;font-size:24px;margin:4px 0}
+.conta small{font-size:14px}
+.vitrine{overflow:hidden;padding:8px 0}
+.trilho{display:flex;gap:12px;width:max-content;animation:passa 40s linear infinite}
+.trilho.volta{animation-direction:reverse;animation-duration:46s}
+.vitrine.parado .trilho{animation-play-state:paused}
+.trilho img{width:230px;border-radius:14px;box-shadow:0 8px 18px #0b3d5c33;border:3px solid #fff}
+@keyframes passa{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.zap .trilho img{width:210px}
+/* DEPOIMENTOS (aparece só com prints reais) */
+#depoimentos[hidden]{display:none}
+.zap img{border-radius:18px;border:5px solid #fff;box-shadow:0 10px 24px #0b3d5c2e}
+/* PRA QUEM */
+.pra li{list-style:none;padding:10px 0 10px 38px;position:relative;border-bottom:1px dashed #cfe9f5;font-size:17px}
+.pra li:before{content:"✓";position:absolute;left:2px;top:9px;width:26px;height:26px;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+/* PLANOS */
+.prazo{background:var(--tinta);color:#fff;border-radius:18px;padding:12px;text-align:center;margin-bottom:24px;font-weight:600}
+.prazo .relogio span{font-size:22px;padding:4px 8px;min-width:44px;background:var(--amarelo);color:#5a4300}
+.prazo .relogio small{display:block;font-size:10px;font-weight:400;color:#5a4300}
+.planos{display:grid;gap:22px}
+.plano{border:3px solid #e3f2fa;border-radius:24px;padding:24px 18px 18px;background:#fff;position:relative}
+.plano.top{border-color:var(--azul);box-shadow:0 14px 34px #18a7e033;background:linear-gradient(#fff,#f3fbff)}
+.plano .selo{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--amarelo);color:#5a4300;font-weight:700;font-size:15px;padding:6px 16px;border-radius:30px;white-space:nowrap;box-shadow:0 4px 0 #e0b000}
+.plano h3{font-size:25px;text-align:center}
+.plano .capa{width:60%;margin:10px auto 4px;border-radius:12px;box-shadow:0 10px 20px #0b3d5c33;transform:rotate(-3deg)}
+.plano ul{margin:12px 0}
+.plano li{list-style:none;padding:6px 0;font-size:16px;border-bottom:1px dashed #e3f2fa}
+.plano li.no{color:#9bb1c0;text-decoration:line-through}
+.plano li em{font-style:normal;float:right;color:#8aa3b5;text-decoration:line-through;font-size:14px}
+.preco{text-align:center;margin-top:6px}
+.preco s{color:#8aa3b5;font-size:17px}
+.preco b{display:block;font-size:54px;line-height:1;color:var(--tinta)}
+.preco b sup{font-size:22px;vertical-align:top;position:relative;top:8px}
+.preco small{color:var(--verde);font-weight:600;font-size:15px}
+.seguro{display:flex;justify-content:center;gap:14px;font-size:13px;color:#5b7a8f;margin-top:6px;flex-wrap:wrap}
+
+.modal{position:fixed;inset:0;z-index:100;background:#0b2a40cc;display:flex;align-items:center;justify-content:center;padding:16px;animation:fundo .25s}
+.modal[hidden]{display:none}
+@keyframes fundo{from{opacity:0}}
+.caixa{position:relative;background:#fff;border-radius:26px;padding:24px 18px 16px;max-width:400px;width:100%;text-align:center;max-height:92vh;overflow:auto;animation:entra .35s cubic-bezier(.2,1.4,.4,1);border:4px solid var(--amarelo)}
+@keyframes entra{from{transform:scale(.7);opacity:0}}
+.caixa h3{font-size:30px;line-height:1.05;margin:12px 0 8px}
+.caixa h3 em{font-style:normal;color:var(--coral)}
+.caixa p{font-size:16px;color:#3b5d75}
+.mcapa{width:42%;margin:6px auto 10px;border-radius:12px;transform:rotate(-3deg);box-shadow:0 10px 20px #0b3d5c40}
+.mpreco{margin:10px 0 0}.mpreco s{color:#8aa3b5;font-size:18px;margin-right:8px}.mpreco b{font-size:44px;color:var(--verde)}
+.caixa .btn{font-size:18px}
+.nao{display:block;color:#8aa3b5;font-size:15px;margin-top:6px;text-decoration:underline}
+.fecha{position:absolute;top:8px;right:10px;border:0;background:none;font-size:22px;color:#8aa3b5;width:44px;height:44px;cursor:pointer}
+/* GARANTIA / FAQ / FECHO */
+.gbig{background:#fff;border-radius:28px;padding:26px 18px 22px;box-shadow:0 10px 0 #cfe9f5;border:4px solid var(--verde);text-align:center}
+.selo7{width:150px;height:150px;margin:0 auto 14px;border-radius:50%;background:var(--verde);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 8px #fff,0 0 0 13px var(--verde);animation:gira 6s ease-in-out infinite}
+.selo7 b{font-size:70px;line-height:.9}.selo7 span{font-size:15px;font-weight:700;line-height:1.1}
+.gpassos{display:grid;gap:10px;text-align:left}
+.gpassos div{display:flex;gap:12px;align-items:center;background:#e6f8ee;border-radius:16px;padding:12px}
+.gpassos span{flex:0 0 40px;height:40px;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.gpassos p{font-size:15px}.gpassos b{display:block;font-size:18px}
+.gfim{margin-top:14px;font-size:18px}
+.garantia{display:flex;gap:16px;align-items:center;background:#fff;border-radius:22px;padding:18px;box-shadow:0 6px 0 #cfe9f5}
+.garantia .g{flex:0 0 88px;height:88px;border-radius:50%;background:var(--azul);color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-size:34px;box-shadow:0 0 0 6px #fff,0 0 0 9px var(--azul);animation:gira 6s ease-in-out infinite}
+.garantia .g small{font-size:12px}
+details{border-bottom:2px solid #e3f2fa;padding:13px 0}
+summary{font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--azul);font-size:26px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin-top:8px;color:#3b5d75;font-size:16px}
+.fecho{background:var(--azul);color:#fff;text-align:center;overflow:hidden}
+.fecho h2{color:#fff}
+.fecho p{font-size:19px}
+.fecho .btn{background:var(--amarelo);color:#5a4300;box-shadow:0 6px 0 #e0b000}
+footer{background:var(--tinta);color:#9bb8cc;font-size:13px;text-align:center;padding:24px 18px 110px}
+footer a{color:#fff}
+.fixo{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#ffffffee;backdrop-filter:blur(6px);box-shadow:0 -4px 18px #0b3d5c22;z-index:50;transform:translateY(130%);transition:transform .3s}
+.fixo.on{transform:none}
+.fixo .btn{max-width:500px;margin:0 auto;font-size:18px;padding:12px}
+.aparece{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.aparece.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.aparece{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">⏰ <span id="prazoTxt">Preço de lançamento termina em</span> <span class="relogio" data-relogio><span>00d</span><span>00h</span><span>00m</span><span>00s</span></span></div>
+
+<!-- HERO -->
+<header class="hero">
+ <i class="bolha" style="left:8%;bottom:0;width:14px;height:14px"></i><i class="bolha" style="left:70%;bottom:0;width:10px;height:10px;animation-delay:-3s"></i><i class="bolha" style="left:40%;bottom:0;width:18px;height:18px;animation-delay:-6s"></i>
+ <div class="wrap">
+  <span class="pill">💦 PISCINA INFLÁVEL E DE PLÁSTICO</span>
+  <h1>Troque o <s>"hoje não, filho, tá verde"</s> por <span class="ok">"pode entrar!"</span> as férias inteiras</h1>
+  <p class="sub">+30 fichas no celular que mostram, passo a passo, como deixar a piscininha <b>limpinha sem esvaziar, sem filtro e sem aspirador</b>. Só com mangueira, vassoura e 2 produtos de mercado.</p>
+  <div class="vsl" id="vsl">
+   <video id="vslv" src="video/vsl.mp4" poster="video/vsl-capa.jpg" autoplay muted loop playsinline preload="metadata"></video>
+   <button class="som" id="som">🔊<b>Toque para ouvir</b><small>vídeo de 42 segundos</small></button>
+  </div>
+  <a class="btn" href="#planos">QUERO A PISCINA LIMPINHA<small>a partir de R$ 27,90 · recebe na hora</small></a>
+  <p class="mini"><span>✅ Pagamento único</span><span>📲 WhatsApp e e-mail</span><span>🛡️ 7 dias de garantia</span></p>
+  <div class="nums"><div><b>30</b><small>fichas</small></div><div><b>5</b><small>bônus</small></div><div><b>2</b><small>produtos de mercado</small></div><div><b>2</b><small>min por dia</small></div></div>
+ </div>
+</header>
+<div class="faixa"><div><span>🟢 Água verde</span><span>🥛 Água turva</span><span>🍂 Sujeira no fundo</span><span>🌧️ Choveu forte</span><span>🧹 Aspirador caseiro</span><span>🌀 Redemoinho</span><span>🦟 Mosquito</span><span>✅ Liberar o banho</span><span>🟢 Água verde</span><span>🥛 Água turva</span><span>🍂 Sujeira no fundo</span><span>🌧️ Choveu forte</span><span>🧹 Aspirador caseiro</span><span>🌀 Redemoinho</span><span>🦟 Mosquito</span><span>✅ Liberar o banho</span></div></div>
+
+<!-- DOR -->
+<section>
+ <div class="wrap aparece">
+  <span class="kick">SOA FAMILIAR?</span>
+  <h2>Já aconteceu na <em>sua casa</em>?</h2>
+  <div class="dor">
+   <div data-e="🙋‍♀️"><b>"Mãe, posso entrar?"</b>E você olha pra água… verde de novo. Faz só 3 dias que encheu.</div>
+   <div data-e="🚿"><b>Esvaziar, encher, esvaziar…</b>Milhares de litros indo embora toda semana, e a conta de água chegando.</div>
+   <div data-e="🎯"><b>Cloro no chute</b>Você jogou produto, esperou… e a água continuou turva. Ou ficou com cheiro forte.</div>
+   <div data-e="🤷‍♀️"><b>Ninguém ensina a inflável</b>Todo vídeo é de piscina de alvenaria, com bomba e filtro. A sua não tem nada disso.</div>
+  </div>
+  <div class="virada">O problema não é a sua piscina.<br>É <b>a ordem certa</b> e <b>a dose certa</b> pro tamanho dela.</div>
+ </div>
+</section>
+
+<!-- ANTES/DEPOIS -->
+<section class="azulbg">
+ <div class="wrap aparece">
+  <span class="kick">ARRASTE E VEJA 👆</span>
+  <h2>Do pântano ao <em>azulzinho</em>. Sem trocar a água.</h2>
+  <div class="ad" id="ad">
+   <img src="img/depois.webp" alt="Depois: água azul">
+   <img class="antes" src="img/antes.webp" alt="Antes: água verde">
+   <span class="tag" style="left:12px;background:#5aa02c">ANTES</span><span class="tag" style="right:12px;background:var(--azul)">DEPOIS</span>
+   <div class="linha"></div><div class="puxa">⟷</div>
+  </div>
+  <p class="cap">Imagem ilustrativa</p>
+  <a class="btn azul" href="#planos">QUERO A MINHA AZUL ASSIM<small>receba as fichas agora</small></a>
+ </div>
+</section>
+
+<!-- 4 COISAS -->
+<section>
+ <div class="wrap aparece">
+  <h2>Você só precisa saber <em>4 coisas</em></h2>
+  <p class="lead">E as fichas mostram as 4, com foto, pra cada situação.</p>
+  <div class="q4"><div><i>🧪</i>O que usar</div><div><i>🔢</i>Em que ordem</div><div><i>🥄</i>Quanto colocar</div><div><i>⏳</i>Quanto esperar</div></div>
+  <div class="foto" style="margin-top:18px"><img src="img/kit.webp" alt="Vassoura, mangueira, balde e copo medidor" loading="lazy"></div>
+  <div class="kit"><div>🧹 vassoura de pelo macio</div><div>🟢 mangueira</div><div>🪣 balde + copo medidor</div><div>🧪 2 produtos de mercado</div></div>
+ </div>
+</section>
+
+<!-- ESTEIRA: +30 FICHAS -->
+<section>
+ <div class="wrap aparece">
+  <span class="kick">PÁGINAS DE VERDADE</span>
+  <h2>Veja as fichas <em>por dentro</em></h2>
+  <p class="lead">Do jeitinho que você vai receber no celular 👇</p>
+ </div>
+ <div class="vitrine"><div class="trilho" style="animation-duration:55s"><img src="img/e-p00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-p02.webp" alt="Página do material" loading="lazy"><img src="img/e-p06.webp" alt="Página do material" loading="lazy"><img src="img/e-p10.webp" alt="Página do material" loading="lazy"><img src="img/e-p14.webp" alt="Página do material" loading="lazy"><img src="img/e-p18.webp" alt="Página do material" loading="lazy"><img src="img/e-p22.webp" alt="Página do material" loading="lazy"><img src="img/e-p26.webp" alt="Página do material" loading="lazy"><img src="img/e-p30.webp" alt="Página do material" loading="lazy"><img src="img/e-p00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-p02.webp" alt="Página do material" loading="lazy"><img src="img/e-p06.webp" alt="Página do material" loading="lazy"><img src="img/e-p10.webp" alt="Página do material" loading="lazy"><img src="img/e-p14.webp" alt="Página do material" loading="lazy"><img src="img/e-p18.webp" alt="Página do material" loading="lazy"><img src="img/e-p22.webp" alt="Página do material" loading="lazy"><img src="img/e-p26.webp" alt="Página do material" loading="lazy"><img src="img/e-p30.webp" alt="Página do material" loading="lazy"></div></div>
+ <div class="vitrine"><div class="trilho volta" style="animation-duration:60s"><img src="img/e-p01.webp" alt="Página do material" loading="lazy"><img src="img/e-p07.webp" alt="Página do material" loading="lazy"><img src="img/e-p11.webp" alt="Página do material" loading="lazy"><img src="img/e-p13.webp" alt="Página do material" loading="lazy"><img src="img/e-p17.webp" alt="Página do material" loading="lazy"><img src="img/e-p04.webp" alt="Página do material" loading="lazy"><img src="img/e-p24.webp" alt="Página do material" loading="lazy"><img src="img/e-p06.webp" alt="Página do material" loading="lazy"><img src="img/e-p10.webp" alt="Página do material" loading="lazy"><img src="img/e-p01.webp" alt="Página do material" loading="lazy"><img src="img/e-p07.webp" alt="Página do material" loading="lazy"><img src="img/e-p11.webp" alt="Página do material" loading="lazy"><img src="img/e-p13.webp" alt="Página do material" loading="lazy"><img src="img/e-p17.webp" alt="Página do material" loading="lazy"><img src="img/e-p04.webp" alt="Página do material" loading="lazy"><img src="img/e-p24.webp" alt="Página do material" loading="lazy"><img src="img/e-p06.webp" alt="Página do material" loading="lazy"><img src="img/e-p10.webp" alt="Página do material" loading="lazy"></div></div>
+ <div class="wrap"><p class="arraste">✋ encoste o dedo para parar e olhar</p></div>
+</section>
+
+<!-- COMO FUNCIONA + PARTES -->
+<section class="azulbg">
+ <div class="wrap aparece">
+  <h2>Da compra à água <em>azul</em></h2>
+  <div class="passos">
+   <div><span>1</span><p><b>Abra no celular</b><br>Chega no seu WhatsApp e e-mail logo depois da compra.</p></div>
+   <div><span>2</span><p><b>Ache a sua situação</b><br>Verde, turva, sujeira no fundo, choveu… cada uma tem a sua ficha.</p></div>
+   <div><span>3</span><p><b>Siga o passo a passo</b><br>Com foto, na ordem certa e com a dose pela litragem da sua piscina.</p></div>
+  </div>
+  <h2 style="margin-top:36px">O que tem nas <em>+30 fichas</em></h2>
+  <div class="partes">
+   <div><b>📏 Comece por aqui</b><small>litros da sua piscina, o kit, onde montar, o primeiro dia e o diagnóstico da água</small></div>
+   <div style="border-color:#5aa02c"><b>🟢 Resgate da água</b><small>verde, pântano, turva, sujeira no fundo, aspirador caseiro, redemoinho, chuva forte, cheiro de cloro, limo e mancha no vinil</small></div>
+   <div style="border-color:var(--laranja)"><b>⏱️ Rotina de 2 minutos</b><small>o que fazer todo dia, cobrir à noite, completar a água, visita no fim de semana e quando liberar o banho</small></div>
+   <div style="border-color:var(--coral)"><b>🛟 Segurança com as crianças</b><small>regras de ouro, onde guardar os produtos, mosquito e quando vale a pena trocar a água</small></div>
+  </div>
+ </div>
+</section>
+
+<!-- DEPOIMENTOS: fica escondido até ter prints REAIS (veja o fim do arquivo) -->
+<section id="depoimentos" class="azulbg" hidden>
+ <div class="wrap aparece">
+  <span class="kick">QUEM JÁ USOU</span>
+  <h2>Mães que deixaram a <em>piscina azul</em></h2>
+   </div>
+ <div class="vitrine zap"><div class="trilho" id="zap"></div></div>
+</section>
+
+<!-- BONUS -->
+<section>
+ <div class="wrap aparece">
+  <span class="kick">SÓ NO PLANO COMPLETO</span>
+  <h2>E ainda leva <em>5 bônus</em></h2>
+  <p class="lead">Começando pelo queridinho das crianças: <b>20 Brincadeiras de Água</b> 💦</p>
+ </div>
+ <div class="vitrine"><div class="trilho" style="animation-duration:40s"><img src="img/e-br00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-br01.webp" alt="Página do material" loading="lazy"><img src="img/e-br02.webp" alt="Página do material" loading="lazy"><img src="img/e-br03.webp" alt="Página do material" loading="lazy"><img src="img/e-br04.webp" alt="Página do material" loading="lazy"><img src="img/e-br00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-br01.webp" alt="Página do material" loading="lazy"><img src="img/e-br02.webp" alt="Página do material" loading="lazy"><img src="img/e-br03.webp" alt="Página do material" loading="lazy"><img src="img/e-br04.webp" alt="Página do material" loading="lazy"><img src="img/e-br00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-br01.webp" alt="Página do material" loading="lazy"><img src="img/e-br02.webp" alt="Página do material" loading="lazy"><img src="img/e-br03.webp" alt="Página do material" loading="lazy"><img src="img/e-br04.webp" alt="Página do material" loading="lazy"><img src="img/e-br00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-br01.webp" alt="Página do material" loading="lazy"><img src="img/e-br02.webp" alt="Página do material" loading="lazy"><img src="img/e-br03.webp" alt="Página do material" loading="lazy"><img src="img/e-br04.webp" alt="Página do material" loading="lazy"></div></div>
+ <div class="wrap"><p class="lead" style="margin:16px 0 6px">E mais: calendário das férias, plaquinhas, montar e consertar e tabela de litragem.</p></div>
+ <div class="vitrine"><div class="trilho volta" style="animation-duration:55s"><img src="img/e-bonus-5-00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-5-01.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-3-00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-3-01.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-3-03.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-1-00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-1-01.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-1-03.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-4-00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-4-01.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-5-00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-5-01.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-3-00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-3-01.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-3-03.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-1-00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-1-01.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-1-03.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-4-00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-bonus-4-01.webp" alt="Página do material" loading="lazy"></div></div>
+ <div class="wrap"><a class="btn" href="#planos">QUERO OS 5 BÔNUS<small>no plano completo</small></a></div>
+</section>
+
+<!-- PRA QUEM -->
+<section class="azulbg">
+ <div class="wrap aparece">
+  <h2>É <em>pra você</em> que…</h2>
+  <ul class="pra">
+   <li>comprou piscina inflável, de plástico ou montável pras férias das crianças</li>
+   <li>não tem filtro, bomba nem aspirador</li>
+   <li>cansou de esvaziar e encher toda semana</li>
+   <li>quer a dose certa em vez de jogar produto no chute</li>
+   <li>quer a água limpinha antes da visita do fim de semana</li>
+   <li>quer as crianças no quintal, longe do celular</li>
+  </ul>
+ </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos">
+ <div class="wrap">
+  <h2>Escolha o <em>seu plano</em></h2>
+  <div class="prazo">⏰ Preço de lançamento termina em<br><span class="relogio" data-relogio data-grande><span>00<small>dias</small></span><span>00<small>horas</small></span><span>00<small>min</small></span><span>00<small>seg</small></span></span></div>
+  <div class="planos">
+   <div class="plano top">
+    <div class="selo">⭐ O MAIS ESCOLHIDO</div>
+    <h3>Completo</h3>
+    <img class="capa" src="img/capa.webp" alt="" loading="lazy">
+    <ul>
+     <li>✅ +30 Fichas da Piscina Limpinha</li>
+     <li>🎁 Montar, Consertar e Guardar <em>R$ 9,90</em></li>
+     <li>🎁 20 Brincadeiras de Água <em>R$ 9,90</em></li>
+     <li>🎁 Plaquinhas da Piscina <em>R$ 9,90</em></li>
+     <li>🎁 Tabela de Litragem <em>R$ 9,90</em></li>
+     <li>🎁 Calendário das Férias <em>R$ 9,90</em></li>
+    </ul>
+    <div class="preco"><s>separado: R$ 77,40</s><b><sup>R$</sup>37,90</b><small>pagamento único · acesso pra sempre</small></div>
+    <a class="btn" href="#" data-checkout="completo">QUERO O COMPLETO<small>recebe na hora</small></a>
+    <div class="seguro"><span>🔒 Compra segura</span><span>💳 Pix ou cartão</span><span>🛡️ 7 dias</span></div>
+   </div>
+   <div class="plano">
+    <h3>Básico</h3>
+    <ul>
+     <li>✅ +30 Fichas da Piscina Limpinha</li>
+     <li class="no">5 bônus</li>
+    </ul>
+    <div class="preco"><b><sup>R$</sup>27,90</b><small>pagamento único</small></div>
+    <a class="btn azul" href="#" data-upsell>QUERO O BÁSICO</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="azulbg">
+ <div class="wrap aparece">
+  <div class="gbig">
+   <div class="selo7"><b>7</b><span>DIAS DE<br>GARANTIA</span></div>
+   <h2>Não gostou? <em>Seu dinheiro volta.</em></h2>
+   <p class="lead">Você tem 7 dias inteiros para abrir as fichas, testar na sua piscina e decidir. Se achar que não é pra você, devolvemos 100% do que você pagou.</p>
+   <div class="gpassos">
+    <div><span>1</span><p><b>Compre e receba na hora</b>As fichas chegam no WhatsApp e no e-mail.</p></div>
+    <div><span>2</span><p><b>Use por até 7 dias</b>Teste na sua piscina, com calma.</p></div>
+    <div><span>3</span><p><b>Não gostou? É só pedir</b>Mande uma mensagem e o reembolso é feito pela própria plataforma de pagamento.</p></div>
+   </div>
+   <p class="gfim">Sem perguntas, sem burocracia. <b>O risco é todo nosso.</b></p>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section>
+ <div class="wrap">
+  <h2>Perguntas <em>frequentes</em></h2>
+  <details><summary>Como eu recebo?</summary><p>Logo depois da compra, as fichas chegam em PDF no seu WhatsApp e no seu e-mail. É só abrir no celular.</p></details>
+  <details><summary>Serve pra minha piscina?</summary><p>Serve pra piscina inflável, de plástico e montável de quintal, com ou sem filtro. Não é para piscina de alvenaria.</p></details>
+  <details><summary>Quais produtos eu preciso comprar?</summary><p>Cloro para piscina e clarificante, que você acha em mercado e loja de material de construção. O resto você já deve ter: mangueira, vassoura de pelo macio e balde.</p></details>
+  <details><summary>Minha água está muito verde. Dá pra recuperar?</summary><p>Na maioria dos casos, sim. Tem uma ficha para água verde e outra para a verde-escura, que pode levar 2 dias. E uma ficha mostra quando vale mais a pena trocar a água.</p></details>
+  <details><summary>Preciso imprimir?</summary><p>Não. As fichas foram feitas para ler no celular. Se quiser, pode imprimir as plaquinhas e o calendário dos bônus.</p></details>
+  <details><summary>É seguro para as crianças?</summary><p>Todas as fichas de tratamento seguem a dose do rótulo do produto, com as crianças fora da água, e têm uma faixa de segurança. Tem também uma ficha só de regras de segurança na piscina.</p></details>
+  <details><summary>Quanto tempo por dia?</summary><p>Depois que a água fica azul, a rotina leva uns 2 minutos por dia: peneira de manhã e lona à noite.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir e devolvemos 100% do valor.</p></details>
+ </div>
+</section>
+
+<!-- FECHO -->
+<section class="fecho">
+ <div class="wrap">
+  <h2>Amanhã de manhã ele vai perguntar: "Mãe, posso entrar?"</h2>
+  <p>O que você vai responder?</p>
+  <a class="btn" href="#planos">QUERO RESPONDER "PODE!"<small>a partir de R$ 27,90 · recebe na hora</small></a>
+ </div>
+</section>
+
+<footer>
+ <p>+30 Fichas da Piscina Limpinha · Produto digital (PDF)</p>
+ <p style="margin-top:8px">As fichas não substituem as instruções do fabricante. Siga sempre o rótulo dos produtos e mantenha as crianças sob a supervisão de um adulto. Imagens ilustrativas.</p>
+ <p style="margin-top:8px">Suporte: <a href="#" data-suporte>WhatsApp</a></p>
+</footer>
+
+
+<!-- POP-UP 1: escolheu o Básico -->
+<div class="modal" id="mUp" hidden>
+ <div class="caixa">
+  <button class="fecha" data-fecha aria-label="Fechar">✕</button>
+  <span class="pill">⚠️ ESPERA! OFERTA SÓ NESTA TELA</span>
+  <h3>Leve o <em>Completo</em> por só <b>+R$ 2</b></h3>
+  <img src="img/capa.webp" alt="" class="mcapa">
+  <p>As +30 fichas <b>e os 5 bônus</b>: 20 Brincadeiras de Água, Calendário das Férias, Plaquinhas, Montar e Consertar e Tabela de Litragem.</p>
+  <div class="mpreco"><s>R$ 37,90</s><b>R$ 29,90</b></div>
+  <a class="btn" href="#" data-checkout="upgrade">SIM, QUERO O COMPLETO POR R$ 29,90</a>
+  <a class="nao" href="#" data-checkout="basico">Não, quero só o básico por R$ 27,90</a>
+ </div>
+</div>
+
+<!-- POP-UP 2: vai sair da página -->
+<div class="modal" id="mSai" hidden>
+ <div class="caixa">
+  <button class="fecha" data-fecha aria-label="Fechar">✕</button>
+  <span class="pill" style="background:var(--coral);color:#fff">🎁 PRESENTE ANTES DE VOCÊ IR</span>
+  <h3>Tudo por <em>R$ 19,90</em></h3>
+  <img src="img/capa.webp" alt="" class="mcapa">
+  <p>O plano <b>Completo</b>, com as +30 fichas e os 5 bônus, com desconto só agora, nesta tela.</p>
+  <div class="mpreco"><s>R$ 37,90</s><b>R$ 19,90</b></div>
+  <a class="btn" href="#" data-checkout="saida">QUERO TUDO POR R$ 19,90</a>
+  <a class="nao" href="#" data-fecha>Não, obrigada</a>
+ </div>
+</div>
+
+<div class="fixo" id="fixo"><a class="btn" href="#planos">QUERO A PISCINA LIMPINHA 💦</a></div>
+
+<script>
+const $ = id => document.getElementById(id);
+/* ================== CONFIGURE AQUI ================== */
+const CONFIG = {
+  checkout: {                         // links da Cakto
+    completo: 'https://pay.cakto.com.br/SEU-LINK-COMPLETO-37-90',   // botão do plano Completo
+    basico:   'https://pay.cakto.com.br/SEU-LINK-BASICO-27-90',     // "não, quero só o básico"
+    upgrade:  'https://pay.cakto.com.br/SEU-LINK-COMPLETO-29-90',   // pop-up de quem escolheu o Básico
+    saida:    'https://pay.cakto.com.br/SEU-LINK-COMPLETO-19-90'    // pop-up de saída
+  },
+  suporte: 'https://wa.me/5500000000000',   // seu WhatsApp
+  prazo: '2026-12-31T23:59:59-03:00',       // fim do preço de lançamento (data real)
+  // Prints REAIS de clientes (com autorização). Coloque os arquivos em img/ e liste aqui.
+  // Enquanto estiver vazio, a seção de depoimentos fica escondida.
+  depoimentos: [
+    // 'img/depo-1.webp', 'img/depo-2.webp'
+  ]
+};
+/* ==================================================== */
+
+// checkout levando os parâmetros do anúncio (utm)
+document.querySelectorAll('[data-checkout]').forEach(a => { a.href = CONFIG.checkout[a.dataset.checkout] + location.search; });
+document.querySelectorAll('[data-suporte]').forEach(a => a.href = CONFIG.suporte);
+
+// cronômetro até a data real
+const fim = new Date(CONFIG.prazo).getTime(), z = n => String(n).padStart(2, '0');
+function tic() {
+  let s = Math.max(0, Math.floor((fim - Date.now()) / 1000));
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+  document.querySelectorAll('[data-relogio]').forEach(r => {
+    const v = [d, h, m, ss], suf = ['d', 'h', 'm', 's'], g = r.hasAttribute('data-grande');
+    [...r.children].forEach((el, i) => el.firstChild.nodeValue = z(v[i]) + (g ? '' : suf[i]));
+  });
+  if (s === 0) document.querySelectorAll('.topbar,.prazo').forEach(e => e.hidden = true);
+}
+tic(); setInterval(tic, 1000);
+
+// VSL: começa mudo, toque liga o som do início
+const vsl = $('vsl'), vv = $('vslv');
+$('som').onclick = () => { vv.muted = false; vv.loop = false; vv.currentTime = 0; vv.play(); vsl.classList.add('tocando'); };
+vv.addEventListener('click', () => { if (!vv.muted) vv.paused ? vv.play() : vv.pause(); });
+
+// antes/depois arrastável
+const ad = document.getElementById('ad');
+const mover = x => { const r = ad.getBoundingClientRect(); ad.style.setProperty('--p', Math.min(100, Math.max(0, (x - r.left) / r.width * 100)) + '%'); };
+ad.addEventListener('pointerdown', e => { ad.setPointerCapture(e.pointerId); mover(e.clientX); });
+ad.addEventListener('pointermove', e => { if (ad.hasPointerCapture(e.pointerId)) mover(e.clientX); });
+// dica animada: mexe sozinho até a pessoa tocar
+let t0 = performance.now(), dica = true;
+ad.addEventListener('pointerdown', () => dica = false, { once: true });
+(function anima(t) { if (!dica) return; ad.style.setProperty('--p', (50 + 28 * Math.sin((t - t0) / 700)) + '%'); requestAnimationFrame(anima); })(t0);
+
+// depoimentos reais
+if (CONFIG.depoimentos.length) {
+  const z2 = CONFIG.depoimentos.map(s => `<img src="${s}" alt="Print de cliente" loading="lazy">`).join('');
+  $('zap').innerHTML = z2 + z2;
+  $('depoimentos').hidden = false;
+}
+
+// pontinhos dos carrosséis
+document.querySelectorAll('.carrossel').forEach(c => {
+  const d = document.getElementById(c.dataset.dots); if (!d) return;
+  const up = () => { const n = c.children.length; if (d.children.length !== n) d.innerHTML = '<i></i>'.repeat(n);
+    const i = Math.round(c.scrollLeft / ((c.children[0] || {}).offsetWidth + 14 || 1)); [...d.children].forEach((x, k) => x.classList.toggle('on', k === i)); };
+  c.addEventListener('scroll', up, { passive: true }); up();
+});
+
+// carrosséis automáticos: param enquanto o dedo está em cima e voltam a andar quando solta
+document.querySelectorAll('.vitrine').forEach(v => {
+  const para = () => v.classList.add('parado'), volta = () => v.classList.remove('parado');
+  v.addEventListener('pointerdown', para); v.addEventListener('touchstart', para, { passive: true });
+  ['pointerup', 'pointercancel', 'pointerleave', 'touchend', 'touchcancel'].forEach(ev => v.addEventListener(ev, volta, { passive: true }));
+});
+document.querySelectorAll('.carrossel').forEach(c => {
+  let tocando = false, ultimo = 0;
+  const para = () => { tocando = true; }, volta = () => { tocando = false; ultimo = Date.now(); };
+  c.addEventListener('touchstart', para, { passive: true }); c.addEventListener('pointerdown', para);
+  ['touchend', 'touchcancel', 'pointerup', 'pointercancel'].forEach(ev => c.addEventListener(ev, volta, { passive: true }));
+  setInterval(() => {
+    if (tocando || Date.now() - ultimo < 1500 || !c.children.length) return;
+    const passo = c.children[0].offsetWidth + 14, fim = c.scrollWidth - c.clientWidth - 5;
+    c.scrollTo({ left: c.scrollLeft >= fim ? 0 : c.scrollLeft + passo, behavior: 'smooth' });
+  }, 2600);
+});
+
+
+// ===== POP-UPS =====
+const abre = id => { $(id).hidden = false; document.body.style.overflow = 'hidden'; };
+const fecha = m => { m.hidden = true; document.body.style.overflow = ''; };
+document.querySelectorAll('.modal').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-fecha]')) { e.preventDefault(); fecha(m); } });
+});
+// 1) escolheu o Básico -> oferta do Completo por R$ 29,90
+let indoPagar = false;
+document.querySelectorAll('[data-upsell]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abre('mUp'); }));
+document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', () => { indoPagar = true; }));
+// 2) saída: só quando a pessoa tenta sair. Aparece uma vez; na segunda tentativa ela sai normalmente.
+let saidaMostrada = false;
+const mostraSaida = () => {
+  if (saidaMostrada || indoPagar) return false;
+  document.querySelectorAll('.modal').forEach(m => m.hidden = true);
+  saidaMostrada = true; abre('mSai'); return true;
+};
+// celular: botão "voltar"
+try {
+  history.pushState({ pisc: 1 }, '', location.href);
+  addEventListener('popstate', () => { if (!mostraSaida()) history.back(); });
+} catch (e) {}
+// computador: mouse saindo pelo topo da janela (indo fechar a aba ou trocar de endereço)
+document.addEventListener('mouseout', e => {
+  if (!e.relatedTarget && e.clientY <= 0 && matchMedia('(pointer:fine)').matches) mostraSaida();
+});
+
+// seções aparecendo ao rolar
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.aparece').forEach(el => io.observe(el));
+
+// botão fixo: aparece depois do topo e some nos planos
+const fixo = $('fixo'), planos = $('planos');
+addEventListener('scroll', () => { const r = planos.getBoundingClientRect(); fixo.classList.toggle('on', scrollY > 650 && !(r.top < innerHeight && r.bottom > 0)); }, { passive: true });
+</script>
+</body>
+</html>
