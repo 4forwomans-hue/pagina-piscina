@@ -14,7 +14,7 @@
 :root{--azul:#18a7e0;--azul-esc:#0d7fae;--tinta:#123047;--amarelo:#ffd23f;--coral:#ff5b5b;--verde:#2fbf71;--laranja:#ff8a3d;--roxo:#a66cff;--ceu:#e9f8ff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{overflow-x:hidden;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:F,system-ui,sans-serif;color:var(--tinta);background:#fff;line-height:1.45;font-size:18px;overflow-x:hidden}
+body{padding-top:40px;font-family:F,system-ui,sans-serif;color:var(--tinta);background:#fff;line-height:1.45;font-size:18px;overflow-x:hidden}
 img{max-width:100%;display:block}
 .wrap{max-width:520px;margin:0 auto;padding:0 18px}
 section{padding:44px 0;position:relative}
@@ -25,9 +25,10 @@ h2 em,h1 em{font-style:normal;color:var(--coral)}
 .azulbg{background:var(--ceu)}
 .onda{position:absolute;left:0;right:0;height:26px;background:radial-gradient(circle at 13px -6px,transparent 15px,var(--ceu) 16px) 0 0/26px 26px repeat-x}
 /* TOPO com cronômetro */
-.topbar{position:sticky;top:0;z-index:60;background:var(--coral);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:8px 10px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;background:#d90429;box-shadow:0 4px 14px #d9042966;color:#fff;text-align:center;font-size:14px;font-weight:600;padding:8px 10px;display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
 .relogio{display:inline-flex;gap:4px}
-.relogio span{background:#fff;color:var(--coral);font-weight:700;border-radius:7px;padding:1px 6px;min-width:30px;font-variant-numeric:tabular-nums}
+.topbar.acabando{animation:pulsa 1s infinite}
+.relogio span{background:#fff;color:#d90429;font-weight:700;border-radius:7px;padding:1px 6px;min-width:30px;font-variant-numeric:tabular-nums}
 /* HERO */
 .hero{background:var(--ceu) radial-gradient(circle at 90% 0,#fff6c9 0,#fff6c900 300px);padding:22px 0 30px;overflow:hidden}
 .pill{display:inline-block;background:var(--amarelo);color:#5a4300;font-weight:700;font-size:13px;padding:5px 14px;border-radius:30px;transform:rotate(-1.5deg)}
@@ -143,7 +144,7 @@ input[type=range]{width:100%;accent-color:var(--azul);height:30px}
 .pra li{list-style:none;padding:10px 0 10px 38px;position:relative;border-bottom:1px dashed #cfe9f5;font-size:17px}
 .pra li:before{content:"✓";position:absolute;left:2px;top:9px;width:26px;height:26px;border-radius:50%;background:var(--verde);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
 /* PLANOS */
-.prazo{background:var(--tinta);color:#fff;border-radius:18px;padding:12px;text-align:center;margin-bottom:24px;font-weight:600}
+.prazo{background:#d90429;color:#fff;border-radius:18px;padding:12px;text-align:center;margin-bottom:24px;font-weight:600}
 .prazo .relogio span{font-size:22px;padding:4px 8px;min-width:44px;background:var(--amarelo);color:#5a4300}
 .prazo .relogio small{display:block;font-size:10px;font-weight:400;color:#5a4300}
 .planos{display:grid;gap:22px}
@@ -210,7 +211,7 @@ footer a{color:#fff}
 </head>
 <body>
 
-<div class="topbar">⏰ <span id="prazoTxt">Preço de lançamento termina em</span> <span class="relogio" data-relogio><span>00d</span><span>00h</span><span>00m</span><span>00s</span></span></div>
+<div class="topbar">⏰ <span id="prazoTxt">Oferta acaba em</span> <span class="relogio" data-relogio><span>48</span>:<span>00</span></span></div>
 
 <!-- HERO -->
 <header class="hero">
@@ -344,7 +345,7 @@ footer a{color:#fff}
 <section id="planos">
  <div class="wrap">
   <h2>Escolha o <em>seu plano</em></h2>
-  <div class="prazo">⏰ Preço de lançamento termina em<br><span class="relogio" data-relogio data-grande><span>00<small>dias</small></span><span>00<small>horas</small></span><span>00<small>min</small></span><span>00<small>seg</small></span></span></div>
+  <div class="prazo">⏰ Oferta acaba em<br><span class="relogio" data-relogio data-grande><span>48<small>min</small></span><span>00<small>seg</small></span></span></div>
   <div class="planos">
    <div class="plano top">
     <div class="selo">⭐ O MAIS ESCOLHIDO</div>
@@ -464,7 +465,7 @@ const CONFIG = {
     saida:    'https://pay.cakto.com.br/SEU-LINK-COMPLETO-19-90'    // pop-up de saída
   },
   suporte: 'https://wa.me/5500000000000',   // seu WhatsApp
-  prazo: '2026-12-31T23:59:59-03:00',       // fim do preço de lançamento (data real)
+  minutos: 48,                              // cronômetro da oferta, conta a partir da 1ª visita
   // Prints REAIS de clientes (com autorização). Coloque os arquivos em img/ e liste aqui.
   // Enquanto estiver vazio, a seção de depoimentos fica escondida.
   depoimentos: [
@@ -477,16 +478,17 @@ const CONFIG = {
 document.querySelectorAll('[data-checkout]').forEach(a => { a.href = CONFIG.checkout[a.dataset.checkout] + location.search; });
 document.querySelectorAll('[data-suporte]').forEach(a => a.href = CONFIG.suporte);
 
-// cronômetro até a data real
-const fim = new Date(CONFIG.prazo).getTime(), z = n => String(n).padStart(2, '0');
+// cronômetro decrescente (48 min a partir da 1ª visita; recarregar não zera)
+let inicio = Date.now();
+try { inicio = +localStorage.getItem('pisc_inicio') || Date.now(); localStorage.setItem('pisc_inicio', inicio); } catch (e) {}
+const fim = inicio + CONFIG.minutos * 60000, z = n => String(n).padStart(2, '0');
 function tic() {
-  let s = Math.max(0, Math.floor((fim - Date.now()) / 1000));
-  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+  const s = Math.max(0, Math.floor((fim - Date.now()) / 1000));
   document.querySelectorAll('[data-relogio]').forEach(r => {
-    const v = [d, h, m, ss], suf = ['d', 'h', 'm', 's'], g = r.hasAttribute('data-grande');
-    [...r.children].forEach((el, i) => el.firstChild.nodeValue = z(v[i]) + (g ? '' : suf[i]));
+    const v = [Math.floor(s / 60), s % 60];
+    [...r.children].forEach((el, i) => el.firstChild.nodeValue = z(v[i]));
   });
-  if (s === 0) document.querySelectorAll('.topbar,.prazo').forEach(e => e.hidden = true);
+  document.querySelectorAll('.topbar').forEach(t => t.classList.toggle('acabando', s < 300));
 }
 tic(); setInterval(tic, 1000);
 
