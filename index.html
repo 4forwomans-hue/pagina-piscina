@@ -13,7 +13,7 @@
 @font-face{font-family:F;src:url(fonts/fredoka-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{--azul:#18a7e0;--azul-esc:#0d7fae;--tinta:#123047;--amarelo:#ffd23f;--coral:#ff5b5b;--verde:#2fbf71;--laranja:#ff8a3d;--roxo:#a66cff;--ceu:#e9f8ff}
 *{box-sizing:border-box;margin:0;padding:0}
-html{overflow-x:hidden;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:50px;-webkit-text-size-adjust:100%}
 body{padding-top:40px;font-family:F,system-ui,sans-serif;color:var(--tinta);background:#fff;line-height:1.45;font-size:18px;overflow-x:hidden}
 img{max-width:100%;display:block}
 .wrap{max-width:520px;margin:0 auto;padding:0 18px}
@@ -541,6 +541,13 @@ document.querySelectorAll('.carrossel').forEach(c => {
 });
 
 
+// links internos (#planos etc.) rolam a página sem mudar o endereço, para não confundir com o "voltar"
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href').slice(1); if (!id) return;
+  const alvo = document.getElementById(id); if (!alvo) return;
+  e.preventDefault(); alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
+
 // ===== POP-UPS =====
 const abre = id => { $(id).hidden = false; document.body.style.overflow = 'hidden'; };
 const fecha = m => { m.hidden = true; document.body.style.overflow = ''; };
@@ -561,7 +568,10 @@ const mostraSaida = () => {
 // celular: botão "voltar"
 try {
   history.pushState({ pisc: 1 }, '', location.href);
-  addEventListener('popstate', () => { if (!mostraSaida()) history.back(); });
+  addEventListener('popstate', e => {
+    if (location.hash) return;            // mudança de âncora, não é saída
+    if (!mostraSaida()) history.back();
+  });
 } catch (e) {}
 // computador: mouse saindo pelo topo da janela (indo fechar a aba ou trocar de endereço)
 document.addEventListener('mouseout', e => {
