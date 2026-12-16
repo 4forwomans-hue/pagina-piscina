@@ -501,7 +501,7 @@ tic(); setInterval(tic, 1000);
 
 // VSL: começa mudo, toque liga o som do início
 const vsl = $('vsl'), vv = $('vslv');
-$('som').onclick = () => { vv.muted = false; vv.loop = false; vv.currentTime = 0; vv.play(); vsl.classList.add('tocando'); };
+$('som').onclick = () => { ev('vsl_ligou_som'); vv.muted = false; vv.loop = false; vv.currentTime = 0; vv.play(); vsl.classList.add('tocando'); };
 vv.addEventListener('click', () => { if (!vv.muted) vv.paused ? vv.play() : vv.pause(); });
 
 // antes/depois arrastável
@@ -548,6 +548,14 @@ document.querySelectorAll('.carrossel').forEach(c => {
 });
 
 
+// eventos no Clarity (para ver onde a pessoa desiste)
+const ev = (n) => { try { window.clarity && clarity('event', n); } catch (e) {} };
+document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', () => ev('checkout_' + a.dataset.checkout)));
+document.querySelectorAll('[data-upsell]').forEach(a => a.addEventListener('click', () => ev('clicou_basico')));
+document.querySelectorAll('a[href="#planos"]').forEach(a => a.addEventListener('click', () => ev('botao_ver_planos')));
+let viuPlanos = false;
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !viuPlanos) { viuPlanos = true; ev('viu_planos'); } })).observe(document.getElementById('planos'));
+
 // links internos (#planos etc.) rolam a página sem mudar o endereço, para não confundir com o "voltar"
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const id = a.getAttribute('href').slice(1); if (!id) return;
@@ -556,7 +564,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
 }));
 
 // ===== POP-UPS =====
-const abre = id => { $(id).hidden = false; document.body.style.overflow = 'hidden'; };
+const abre = id => { ev(id === 'mUp' ? 'popup_upsell_aberto' : 'popup_saida_aberto'); $(id).hidden = false; document.body.style.overflow = 'hidden'; };
 const fecha = m => { m.hidden = true; document.body.style.overflow = ''; };
 document.querySelectorAll('.modal').forEach(m => {
   m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-fecha]')) { e.preventDefault(); fecha(m); } });
