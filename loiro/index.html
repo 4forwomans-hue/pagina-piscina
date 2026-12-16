@@ -503,8 +503,8 @@ const fim = inicio + CONFIG.minutos * 60000, z = n => String(n).padStart(2, '0')
 let expirou = false;
 function hoje() {   // cronômetro zerou: troca por "acaba hoje" fixo (vale também para as próximas visitas)
   if (expirou) return; expirou = true;
-  document.querySelectorAll('.topbar').forEach(t => { t.classList.remove('acabando'); t.innerHTML = '⏰ <span>Oferta acaba <b>HOJE</b></span>'; });
-  document.querySelectorAll('.prazo').forEach(p => p.innerHTML = '⏰ Últimas horas<br><b style="font-size:26px;letter-spacing:.5px">OFERTA ACABA HOJE</b>');
+  document.querySelectorAll('.topbar').forEach(t => { t.classList.remove('acabando'); t.innerHTML = '⏰ <span>Oferta válida <b>somente hoje</b></span>'; });
+  document.querySelectorAll('.prazo').forEach(p => p.innerHTML = '⏰ Últimas horas<br><b style="font-size:24px;letter-spacing:.5px">OFERTA VÁLIDA SOMENTE HOJE</b>');
 }
 function tic() {
   if (expirou) return;
