@@ -272,7 +272,7 @@ footer a{color:#fff}
 </head>
 <body>
 
-<div class="topbar est"><span>☀️ Cada dia de sol deixa a água mais verde</span></div>
+<div class="topbar">⏰ <span>Oferta acaba em</span> <span class="relogio" data-relogio><span>29</span>:<span>00</span></span></div>
 
 <!-- 2. HERO -->
 <header class="hero">
@@ -526,7 +526,7 @@ footer a{color:#fff}
      <li class="no">5 bônus</li>
     </ul>
     <div class="preco"><b><sup>R$</sup>27,90</b><small>pagamento único</small></div>
-    <a class="btn azul" href="#" data-checkout="basico">QUERO O BÁSICO · R$ 27,90</a>
+    <a class="btn azul" href="#" data-upsell>QUERO O BÁSICO · R$ 27,90</a>
     <p class="risco">🛡️ Risco zero: 7 dias de garantia</p>
    </div>
   </div>
@@ -583,16 +583,30 @@ footer a{color:#fff}
  <p style="margin-top:8px">Suporte: <a href="#" data-suporte>WhatsApp</a></p>
 </footer>
 
-<!-- 19. POP-UP DE SAÍDA: único lugar com outro preço. Abre 1 vez por visitante. -->
+<!-- POP-UP 1: clicou no Básico -> Completo por +R$ 5 -->
+<div class="modal" id="mUp" hidden>
+ <div class="caixa">
+  <button class="fecha" data-fecha aria-label="Fechar">✕</button>
+  <span class="pill">⚠️ ESPERA! OFERTA SÓ NESTA TELA</span>
+  <h3>Leve o <em>Completo</em> por só <b>+R$ 5</b></h3>
+  <img src="img/capa.webp" alt="Capa das fichas da Piscina Limpinha" class="mcapa">
+  <p>As 30 fichas <b>e os 5 bônus</b>: 20 Brincadeiras de Água, Calendário das Férias, Plaquinhas, Montar e Consertar e Tabela de Litragem.</p>
+  <div class="mpreco"><s>R$ 37,90</s><b>R$ 32,90</b></div>
+  <a class="btn" href="#" data-checkout="upgrade">SIM, QUERO O COMPLETO POR R$ 32,90</a>
+  <a class="nao" href="#" data-checkout="basico">Não, quero só o básico por R$ 27,90</a>
+ </div>
+</div>
+
+<!-- POP-UP 2: vai sair da página (1 vez por visitante) -->
 <div class="modal" id="mSai" hidden>
  <div class="caixa">
   <button class="fecha" data-fecha aria-label="Fechar">✕</button>
   <span class="pill" style="background:var(--coral);color:#fff">🎁 ANTES DE VOCÊ IR</span>
-  <h3>O <em>Completo</em> por R$ 29,90</h3>
+  <h3>O <em>Completo</em> por R$ 19,90</h3>
   <img src="img/capa.webp" alt="Capa das fichas da Piscina Limpinha" class="mcapa">
   <p>As 30 fichas <b>e os 5 bônus</b>, com desconto só nesta tela.</p>
-  <div class="mpreco"><s>R$ 37,90</s><b>R$ 29,90</b></div>
-  <a class="btn" href="#" data-checkout="saida">SIM, QUERO O COMPLETO POR R$ 29,90</a>
+  <div class="mpreco"><s>R$ 37,90</s><b>R$ 19,90</b></div>
+  <a class="btn" href="#" data-checkout="saida">SIM, QUERO O COMPLETO POR R$ 19,90</a>
   <a class="nao" href="#" data-fecha>Não, obrigado(a)</a>
  </div>
 </div>
@@ -606,9 +620,11 @@ const CONFIG = {
   checkout: {                         // links da Cakto
     completo: 'https://pay.cakto.com.br/k4j7tm5',   // Completo R$ 37,90
     basico:   'https://pay.cakto.com.br/344o6kb',   // Básico R$ 27,90
-    saida:    'https://pay.cakto.com.br/33gep5o'    // pop-up de saída: Completo R$ 29,90
+    upgrade:  'https://pay.cakto.com.br/ycvbf2t',   // pop-up de quem clicou no Básico: Completo R$ 32,90
+    saida:    'https://pay.cakto.com.br/32pe5xv'    // pop-up de saída: Completo R$ 19,90
   },
   suporte: 'https://wa.me/5511994224290',   // seu WhatsApp
+  minutos: 29,              // cronômetro do topo, conta a partir da 1ª visita; ao zerar vira "Oferta válida somente hoje"
   prazoOferta: '',          // [PREENCHER] data REAL e igual pra todos, ex.: '31/01/2027'. Vazio = não mostra prazo.
   mostrarDepoimentos: false, // [PREENCHER] mude para true só depois de colocar depoimentos REAIS na seção "Famílias"
   // Prints REAIS de mensagens de clientes (com autorização). Vazio = esteira escondida.
@@ -621,6 +637,24 @@ const CONFIG = {
 // checkout levando os parâmetros do anúncio (utm)
 document.querySelectorAll('[data-checkout]').forEach(a => { a.href = CONFIG.checkout[a.dataset.checkout] + location.search; });
 document.querySelectorAll('[data-suporte]').forEach(a => a.href = CONFIG.suporte);
+
+// cronômetro do topo (29 min a partir da 1ª visita; recarregar não zera; ao zerar fica "válida somente hoje")
+let inicio = Date.now();
+try { inicio = +localStorage.getItem('pisc_inicio29') || Date.now(); localStorage.setItem('pisc_inicio29', inicio); } catch (e) {}
+const fimT = inicio + CONFIG.minutos * 60000, z = n => String(n).padStart(2, '0');
+let expirou = false;
+function hoje() {
+  if (expirou) return; expirou = true;
+  document.querySelectorAll('.topbar').forEach(t => { t.classList.remove('acabando'); t.innerHTML = '⏰ <span>Oferta válida <b>somente hoje</b></span>'; });
+}
+function tic() {
+  if (expirou) return;
+  const s = Math.max(0, Math.floor((fimT - Date.now()) / 1000));
+  if (s === 0) return hoje();
+  document.querySelectorAll('[data-relogio]').forEach(r => { const v = [Math.floor(s / 60), s % 60]; [...r.children].forEach((el, i) => el.firstChild.nodeValue = z(v[i])); });
+  document.querySelectorAll('.topbar').forEach(t => t.classList.toggle('acabando', s < 300));
+}
+tic(); setInterval(tic, 1000);
 
 // VSL: começa mudo, toque liga o som do início
 const vsl = $('vsl'), vv = $('vslv');
@@ -685,7 +719,8 @@ new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !viuPla
 const PLANOS = {
   basico:   { value: 27.90, content_name: 'Piscina Limpinha - Básico' },
   completo: { value: 37.90, content_name: 'Piscina Limpinha - Completo' },
-  saida:    { value: 29.90, content_name: 'Piscina Limpinha - Completo (pop-up de saída)' }
+  upgrade:  { value: 32.90, content_name: 'Piscina Limpinha - Completo (pop-up do Básico)' },
+  saida:    { value: 19.90, content_name: 'Piscina Limpinha - Completo (pop-up de saída)' }
 };
 document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', e => {
   const p = PLANOS[a.dataset.checkout]; if (!p) return;
@@ -703,12 +738,13 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
 }));
 
 // ===== POP-UPS =====
-const abre = id => { ev('popup_saida_aberto'); $(id).hidden = false; document.body.style.overflow = 'hidden'; };
+const abre = id => { ev(id === 'mUp' ? 'popup_upsell_aberto' : 'popup_saida_aberto'); $(id).hidden = false; document.body.style.overflow = 'hidden'; };
 const fecha = m => { m.hidden = true; document.body.style.overflow = ''; };
 document.querySelectorAll('.modal').forEach(m => {
   m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-fecha]')) { e.preventDefault(); fecha(m); } });
 });
 let indoPagar = false;
+document.querySelectorAll('[data-upsell]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ev('clicou_basico'); abre('mUp'); }));
 document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', () => { indoPagar = true; }));
 // 2) saída: só quando a pessoa tenta sair. Aparece uma vez; na segunda tentativa ela sai normalmente.
 // 1 vez por visitante (fica guardado no navegador)
