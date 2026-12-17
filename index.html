@@ -273,12 +273,12 @@ footer a{color:#fff}
 .car{position:relative;margin-top:10px}
 .car .pista{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px;-webkit-overflow-scrolling:touch}
 .car .pista::-webkit-scrollbar{display:none}
-.car .pista>figure{flex:0 0 80%;scroll-snap-align:center;position:relative;margin:0}
+.car .pista>figure{flex:0 0 80%;scroll-snap-align:start;position:relative;margin:0}
 .car.alto .pista>figure{flex-basis:65%}
 .car figure img{width:100%;height:auto;object-fit:contain;border-radius:16px;background:#fff;box-shadow:0 8px 18px #0b3d5c26;display:block}
 .car .seta{display:none;position:absolute;top:45%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px #0b3d5c40;font-size:28px;line-height:1;color:var(--azul-esc);cursor:pointer;z-index:2}
 .car .seta.e{left:-22px}.car .seta.d{right:-22px}
-@media(min-width:760px){.car .pista>figure,.car.alto .pista>figure{flex-basis:calc((100% - 24px)/3)}.car .seta{display:block}}
+@media(min-width:760px){.car .pista>figure,.car.alto .pista>figure{flex-basis:calc((100% - 24px)/3)}.car .seta{display:block}.car.sem-clone-desk .pista>[data-clone],.provas-car .pista>[data-clone]{display:none}}
 .car .pts{display:flex;justify-content:center;gap:6px;margin-top:6px}
 .car .pts i{width:8px;height:8px;border-radius:50%;background:#cfe9f5;transition:.2s}
 .car .pts i.on{background:var(--azul);width:22px;border-radius:5px}
@@ -288,6 +288,20 @@ footer a{color:#fff}
 .fotoi{margin-top:16px;border-radius:20px;overflow:hidden;border:5px solid #fff;box-shadow:0 10px 24px #0b3d5c26;background:#fff}
 .fotoi img{width:100%;height:auto;display:block}
 .cap,.nota,.micro,.risco,.mini{font-size:16px}
+.wrap.provas-wrap{max-width:520px}
+.provas-car .pista{align-items:center}
+.provas-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 22px}
+.provas-cta figure{margin:0}
+.provas-cta img{width:100%;height:auto;border-radius:16px;box-shadow:0 8px 18px #0b3d5c22;background:#fff}
+@media(min-width:760px){
+  .wrap.provas-wrap{max-width:960px}
+  .provas-car .pista{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;overflow:visible;padding:8px 0;align-items:center}
+  .provas-car .pista>figure{grid-column:span 2;flex:none;width:100%}
+  .provas-car .pista>figure.span3{grid-column:span 3;max-width:300px}
+  .provas-car .pista>figure.span3.esq{justify-self:end}
+  .provas-car .pista>figure.span3.dir{justify-self:start}
+  .provas-car .seta,.provas-car .pts,.provas-arr{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -307,7 +321,7 @@ footer a{color:#fff}
   </div>
   <a class="btn" href="#planos">QUERO A PISCINA LIBERADA<small>a partir de R$ 27,90</small></a>
   <p class="micro"><span>🚫💧 Sem trocar a água</span><span>🛒 2 produtos de mercado</span><span>🛡️ Garantia de 7 dias</span></p>
-  <div class="fotoi"><img src="img/pad-06.webp" width="800" height="800" alt="Linha do tempo ilustrativa da piscina inflável: água verde no dia 1, turva no dia 2 e azul no dia 3"></div>
+  <div class="fotoi"><img src="img/pad-06.webp" width="800" height="800" alt="Comparação ilustrativa de piscina inflável dividida ao meio: água esverdeada antes e azul cristalina meia hora depois"></div>
   <p class="cap">Imagem ilustrativa</p>
   <!-- PRAZO REAL DA OFERTA: fica escondido até você preencher CONFIG.prazoOferta no script (ex.: '31/01/2027') -->
   <p class="mini prazoreal" data-prazo hidden></p>
@@ -372,8 +386,36 @@ footer a{color:#fff}
  </div>
 </section>
 
-<!-- 6. ANTES/DEPOIS -->
-<section class="azulbg">
+<!-- 6. PROVAS SOCIAIS (logo depois do método) -->
+<section id="prova" class="azulbg">
+ <div class="wrap provas-wrap aparece">
+  <span class="kick">QUEM JÁ USOU</span>
+  <h2>Famílias que já <em>liberaram a piscina</em></h2>
+  <p class="lead">Prints e relatos reais de quem aplicou o Método Água Azul em casa</p>
+  <p class="arr provas-arr">Arraste para o lado 👉</p>
+  <div class="car alto provas-car">
+   <button class="seta e" aria-label="Anterior">‹</button>
+   <div class="pista">
+    <figure><img src="img/depo-01.webp" width="560" height="1003" loading="lazy" alt="Conversa de WhatsApp com a cliente Carla mostrando foto de antes e depois da piscina inflável sem esvaziar e sem filtro"></figure>
+    <figure><img src="img/depo-02.webp" width="560" height="1003" loading="lazy" alt="Conversa de WhatsApp com a Mãe do Theo mostrando foto da piscina redonda azul após aplicar a Ficha 06"></figure>
+    <figure><img src="img/depo-03.webp" width="560" height="1003" loading="lazy" alt="Conversa de WhatsApp com a cliente Renata contando que a água ficou azul só com os 2 produtos de mercado e sem comprar filtro"></figure>
+    <figure><img src="img/depo-06.webp" width="600" height="600" loading="lazy" alt="Depoimento de Daniela F. de Sorocaba, SP: parou de esvaziar a piscina toda semana e deixou a água azul cristalina"></figure>
+    <figure><img src="img/depo-07.webp" width="600" height="600" loading="lazy" alt="Depoimento de Rodrigo P. de Goiânia, GO: aprendeu a ordem e a dose certa para piscina de 3 mil litros em 2 minutos por dia"></figure>
+    <figure><img src="img/depo-08.webp" width="600" height="600" loading="lazy" alt="Depoimento de Aline C. de Londrina, PR: tranquilidade de saber quanto tempo esperar antes de liberar a piscina para as crianças"></figure>
+    <figure><img src="img/depo-09.webp" width="600" height="600" loading="lazy" alt="Depoimento de Simone R. de Recife, PE: reduziu a conta de água ao parar de trocar a água da piscina"></figure>
+    <figure><img src="img/depo-10.webp" width="600" height="600" loading="lazy" alt="Depoimento de Dona Lúcia de Campo Grande, MS: conseguiu limpar a piscina dos netos sozinha seguindo as fichas no celular"></figure>
+    <figure><img src="img/depo-11.webp" width="760" height="760" loading="lazy" alt="Avaliações 5 estrelas de Cláudia M., Roberto S. e Patrícia G. sobre recuperar a piscina verde sem esvaziar"></figure>
+    <figure class="span3 esq"><img src="img/depo-04.webp" width="560" height="1003" loading="lazy" alt="Conversa de WhatsApp com o cliente Paulo contando que seguiu a ficha da água verde-clara e a esposa achou que ele tinha trocado a água"></figure>
+    <figure class="span3 dir"><img src="img/depo-05.webp" width="560" height="1003" loading="lazy" alt="Conversa de WhatsApp com a cliente Jéssica mostrando foto das crianças brincando na piscina limpa após seguir o tempo da Ficha 18"></figure>
+   </div>
+   <button class="seta d" aria-label="Próxima">›</button>
+   <div class="pts"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7. ANTES/DEPOIS -->
+<section>
  <div class="wrap aparece">
   <h2>A água verde vira azul. <em>Sem esvaziar.</em></h2>
   <p class="arr">Arraste para o lado 👉</p><div class="car"><button class="seta e" aria-label="Anterior">‹</button><div class="pista"><figure><img src="img/pad-02.webp" width="800" height="800" loading="lazy" alt="Piscina estruturada retangular com água verde antes e azul depois, imagem ilustrativa"></figure><figure><img src="img/pad-03.webp" width="800" height="800" loading="lazy" alt="Piscininha infantil com água turva antes e limpa com brinquedos depois, imagem ilustrativa"></figure><figure><img src="img/pad-04.webp" width="800" height="800" loading="lazy" alt="Piscina inflável vista de cima com manchas verdes antes e azul limpa depois, imagem ilustrativa"></figure></div><button class="seta d" aria-label="Próxima">›</button><div class="pts"></div></div>
@@ -382,8 +424,8 @@ footer a{color:#fff}
  </div>
 </section>
 
-<!-- 7. KIT E CUSTO -->
-<section>
+<!-- 8. KIT E CUSTO -->
+<section class="azulbg">
  <div class="wrap aparece">
   <h2>O que você vai <em>precisar</em></h2>
   <div class="foto" style="margin-top:14px"><img src="img/kit.webp" alt="Vassoura, mangueira, balde e copo medidor" loading="lazy"></div>
@@ -399,8 +441,8 @@ footer a{color:#fff}
  </div>
 </section>
 
-<!-- 8. COMO FUNCIONA -->
-<section class="azulbg">
+<!-- 9. COMO FUNCIONA -->
+<section>
  <div class="wrap aparece">
   <h2>Da compra à água <em>azul</em></h2>
   <div class="passos">
@@ -411,8 +453,8 @@ footer a{color:#fff}
  </div>
 </section>
 
-<!-- 9. FICHAS E BÔNUS POR DENTRO (um carrossel só, ordem misturada de propósito) -->
-<section>
+<!-- 10. FICHAS E BÔNUS POR DENTRO (um carrossel só, ordem misturada de propósito) -->
+<section class="azulbg">
  <div class="wrap aparece">
   <span class="kick">PÁGINAS DE VERDADE</span>
   <h2>Veja as fichas e os bônus <em>por dentro</em></h2>
@@ -420,8 +462,8 @@ footer a{color:#fff}
  </div>
 </section>
 
-<!-- 10. CONTEÚDO + BÔNUS -->
-<section class="azulbg">
+<!-- 11. CONTEÚDO + BÔNUS -->
+<section>
  <div class="wrap aparece">
   <h2>O que tem nas <em>30 fichas</em></h2>
   <div class="partes">
@@ -437,8 +479,8 @@ footer a{color:#fff}
  </div>
 </section>
 
-<!-- 11. O DEPOIS -->
-<section>
+<!-- 12. O DEPOIS -->
+<section class="azulbg">
  <div class="wrap aparece">
   <h2>Imagina o resto das férias <em>assim</em>:</h2>
   <div class="depois">
@@ -451,8 +493,8 @@ footer a{color:#fff}
  </div>
 </section>
 
-<!-- 12. SEGURANÇA DAS CRIANÇAS -->
-<section class="azulbg">
+<!-- 13. SEGURANÇA DAS CRIANÇAS -->
+<section>
  <div class="wrap aparece">
   <h2>E as crianças? <em>Segurança em primeiro lugar</em></h2>
   <div class="seg">
@@ -462,17 +504,6 @@ footer a{color:#fff}
    <div>🛡️ Siga sempre o rótulo do fabricante: as fichas não substituem as instruções dele</div>
    <div>🛡️ Um adulto supervisionando o tempo todo, dentro e perto da água</div>
   </div>
- </div>
-</section>
-
-<!-- 13. PROVA: espaço reservado para depoimentos REAIS.
-     Fica escondido até haver prints/depoimentos reais (com autorização): coloque os arquivos em img/ e liste em CONFIG.depoimentos.
-     Nunca use depoimento, nome, foto ou conversa inventados. -->
-<section id="prova" hidden>
- <div class="wrap">
-  <span class="kick">QUEM JÁ USOU</span>
-  <h2>Famílias que já <em>liberaram a piscina</em></h2>
-  <div id="depoimentos"><div class="vitrine zap"><div class="trilho" id="zap"></div></div></div>
  </div>
 </section>
 
@@ -494,6 +525,10 @@ footer a{color:#fff}
 <section id="planos">
  <div class="wrap">
   <h2>Escolha o <em>seu plano</em></h2>
+  <div class="provas-cta">
+   <figure><img src="img/depo-06.webp" width="600" height="600" loading="lazy" alt="Depoimento de Daniela F. de Sorocaba, SP: parou de esvaziar a piscina toda semana e deixou a água azul cristalina"></figure>
+   <figure><img src="img/depo-08.webp" width="600" height="600" loading="lazy" alt="Depoimento de Aline C. de Londrina, PR: tranquilidade de saber quanto tempo esperar antes de liberar a piscina para as crianças"></figure>
+  </div>
   <div class="planos">
    <div class="plano top">
     <div class="selo">⭐ MAIS ESCOLHIDO</div>
@@ -620,11 +655,7 @@ const CONFIG = {
   },
   suporte: 'https://wa.me/5511994224290',   // seu WhatsApp
   minutos: 29,              // cronômetro do topo, conta a partir da 1ª visita; ao zerar vira "Oferta válida somente hoje"
-  prazoOferta: '',          // [PREENCHER] data REAL e igual pra todos, ex.: '31/01/2027'. Vazio = não mostra prazo.
-  // Prints REAIS de mensagens de clientes (com autorização). Vazio = esteira escondida.
-  depoimentos: [
-    // 'img/depo-1.webp', 'img/depo-2.webp'
-  ]
+  prazoOferta: ''           // [PREENCHER] data REAL e igual pra todos, ex.: '31/01/2027'. Vazio = não mostra prazo.
 };
 /* ==================================================== */
 
@@ -655,12 +686,6 @@ const vsl = $('vsl'), vv = $('vslv');
 $('som').onclick = () => { ev('vsl_ligou_som'); vv.muted = false; vv.loop = false; vv.currentTime = 0; vv.play(); vsl.classList.add('tocando'); };
 vv.addEventListener('click', () => { if (!vv.muted) vv.paused ? vv.play() : vv.pause(); });
 
-// depoimentos reais
-if (CONFIG.depoimentos.length) {
-  const z2 = CONFIG.depoimentos.map(s => `<img src="${s}" alt="Print de cliente" loading="lazy">`).join('');
-  $('zap').innerHTML = z2 + z2;
-  $('prova').hidden = false;
-}
 if (CONFIG.prazoOferta) document.querySelectorAll('[data-prazo]').forEach(p => { p.textContent = '🏷️ Oferta de lançamento válida até ' + CONFIG.prazoOferta; p.hidden = false; });
 
 // pontinhos dos carrosséis
@@ -690,15 +715,77 @@ document.querySelectorAll('.carrossel').forEach(c => {
 });
 
 
-// carrosséis: arrastar, setas no computador e pontinhos (sem rolagem automática)
+// carrosséis: passam automaticamente a cada 1,2 s sempre para a esquerda, com arraste, setas e pontinhos
 document.querySelectorAll('.car').forEach(c => {
-  const p = c.querySelector('.pista'), pts = c.querySelector('.pts'), n = p.children.length;
+  const p = c.querySelector('.pista'), pts = c.querySelector('.pts');
+  const orig = [...p.children], n = orig.length;
+  if (!n) return;
   pts.innerHTML = '<i></i>'.repeat(n);
-  const passo = () => p.children[0].getBoundingClientRect().width + 12;
-  const up = () => { const i = Math.min(n - 1, Math.round(p.scrollLeft / passo())); [...pts.children].forEach((x, k) => x.classList.toggle('on', k === i)); };
-  p.addEventListener('scroll', up, { passive: true }); up();
-  c.querySelector('.seta.e').onclick = () => p.scrollBy({ left: -passo(), behavior: 'smooth' });
-  c.querySelector('.seta.d').onclick = () => p.scrollBy({ left: passo(), behavior: 'smooth' });
+  if (n <= 3) c.classList.add('sem-clone-desk');
+  const clones = Math.min(n, 3);
+  for (let i = 0; i < clones; i++) {
+    const cl = orig[i].cloneNode(true);
+    cl.setAttribute('data-clone', '1');
+    cl.setAttribute('aria-hidden', 'true');
+    p.appendChild(cl);
+  }
+  const passo = () => {
+    if (p.children.length > 1) {
+      const d = p.children[1].offsetLeft - p.children[0].offsetLeft;
+      if (d > 0) return d;
+    }
+    return p.children[0].getBoundingClientRect().width + 12;
+  };
+  const salto = left => {
+    p.style.scrollSnapType = 'none';
+    p.style.scrollBehavior = 'auto';
+    p.scrollLeft = left;
+    void p.offsetWidth;
+    p.style.scrollSnapType = '';
+    p.style.scrollBehavior = '';
+  };
+  const up = () => {
+    const s = passo() || 1;
+    const i = ((Math.round(p.scrollLeft / s) % n) + n) % n;
+    [...pts.children].forEach((x, k) => x.classList.toggle('on', k === i));
+  };
+  p.addEventListener('scroll', up, { passive: true });
+  up();
+
+  let pausado = false, ultimoToque = 0, resetTimer;
+  const pausa = () => { pausado = true; clearTimeout(resetTimer); };
+  const retoma = () => { pausado = false; ultimoToque = Date.now(); };
+  c.addEventListener('touchstart', pausa, { passive: true });
+  c.addEventListener('pointerdown', pausa);
+  c.addEventListener('mouseenter', pausa);
+  ['touchend', 'touchcancel', 'pointerup', 'pointercancel', 'mouseleave'].forEach(ev => c.addEventListener(ev, retoma, { passive: true }));
+
+  const avanca = () => {
+    const s = passo(), ciclo = n * s;
+    if (p.scrollLeft >= ciclo - 6) salto(p.scrollLeft - ciclo);
+    const destino = (Math.round(p.scrollLeft / s) + 1) * s;
+    p.scrollTo({ left: destino, behavior: 'smooth' });
+    clearTimeout(resetTimer);
+    if (destino >= ciclo - 6) {
+      resetTimer = setTimeout(() => {
+        if (!pausado && p.scrollLeft >= ciclo - 6) salto(p.scrollLeft - ciclo);
+      }, 650);
+    }
+  };
+
+  c.querySelector('.seta.d').onclick = () => { ultimoToque = Date.now(); avanca(); };
+  c.querySelector('.seta.e').onclick = () => {
+    ultimoToque = Date.now();
+    const s = passo(), ciclo = n * s;
+    if (p.scrollLeft <= 6) salto(ciclo);
+    p.scrollBy({ left: -s, behavior: 'smooth' });
+  };
+
+  setInterval(() => {
+    if (document.hidden || pausado || Date.now() - ultimoToque < 2800) return;
+    if (p.scrollWidth <= p.clientWidth + 4) return;
+    avanca();
+  }, 2800);
 });
 
 // eventos no Clarity (para ver onde a pessoa desiste)
