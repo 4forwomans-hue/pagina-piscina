@@ -18,7 +18,14 @@ app.use((req, res, next) => {
 });
 
 app.use(express.static(__dirname, {
-  extensions: ['html']
+  extensions: ['html'],
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.html')) {
+      res.setHeader('Cache-Control', 'no-cache');
+    } else if (/\.(webp|jpg|jpeg|png|woff2|mp4|pdf)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=2592000');
+    }
+  }
 }));
 
 app.listen(PORT, HOST, () => {
