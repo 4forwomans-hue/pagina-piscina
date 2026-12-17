@@ -264,11 +264,35 @@ footer a{color:#fff}
 .provagal img{width:100%;border-radius:14px}
 .gfrase{display:inline-block;margin-top:14px;background:var(--coral);color:#fff;font-weight:700;font-size:20px;padding:10px 18px;border-radius:30px}
 .topbar.verao{background:var(--tinta)}
+
+/* ===== v3 ===== */
+.timeline{margin:16px 0 4px;border-radius:20px;overflow:hidden;border:5px solid #fff;box-shadow:0 14px 30px #5a3d0c33;background:#fff}
+.timeline img,.galad img,.mechafoto img{width:100%;height:auto;object-fit:contain;display:block}
+.mechafoto{margin-top:18px;border-radius:20px;overflow:hidden;border:5px solid #fff;box-shadow:0 10px 24px #5a3d0c2e;background:#fff}
+.galad{margin-top:8px}
+.galad>div{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px #5a3d0c2e;border:4px solid #fff}
+.carrossel.fichas>*{flex:0 0 66%}
+.carrossel.fichas img{border:3px solid #fff}
+.cap{font-size:15px;color:#8a6d4b}
+.mini{font-size:15px}
+.nota{font-size:15px}
+.kits{display:grid;gap:12px;margin-top:14px}
+.kitbox{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 4px 0 #f0dcb8;border:3px solid var(--verde)}
+.kitbox.op{border:3px dashed #e8cfa4}
+.kitbox h3{font-size:20px;margin-bottom:4px}
+.kitbox .val{display:inline-block;background:var(--verde);color:#fff;font-weight:700;border-radius:30px;padding:3px 12px;font-size:15px;margin-bottom:8px}
+.kitbox.op .val{background:#e8cfa4;color:#5a3d0c}
+.kitbox ul{list-style:none;font-size:16px;line-height:1.5}
+.kitbox p{font-size:16px;margin-top:8px;color:#7a5d3a}
+.plano ul li.no{opacity:.75}
+.dif{text-align:center;font-weight:700;color:var(--coral);font-size:17px;margin:4px 0 14px}
+.ctab{margin-top:22px}
+.diag small{font-size:13px}
 </style>
 </head>
 <body>
 
-<div class="topbar verao"><span>☀️ Verão: <b>cada mergulho piora o verde</b></span></div>
+<div class="topbar">⏰ <span>Oferta acaba em</span> <span class="relogio" data-relogio><span>29</span>:<span>00</span></span></div>
 
 <!-- HEADLINE -->
 <header class="hero">
@@ -276,14 +300,9 @@ footer a{color:#fff}
   <span class="pill">✨ LOIRO + PISCINA = VERDE?</span>
   <h1>Seu loiro ficou <s>verde da piscina</s>? Tire em casa em <span class="ok">7 dias</span>, sem salão</h1>
   <p class="sub">Fichas no celular com o <b>passo a passo pro seu tipo de loiro</b>: natural, mechas, platinado ou grisalho. Só com produtos de mercado e farmácia.</p>
-  <div class="mock">
-   <img class="m1" src="img/e-07.webp" alt="Ficha do método da vitamina C">
-   <img class="m2" src="img/e-09.webp" alt="Ficha do matizador rosé">
-   <img class="m3" src="img/capa.webp" alt="Capa do Loiro Verde Nunca Mais">
-   <div class="sticker">protocolo<br>de 7 dias</div>
-  </div>
+  <div class="timeline"><img src="img/ad-06.webp" width="800" height="800" alt="Linha do tempo ilustrativa: o cabelo loiro esverdeado no dia 1, mais claro no dia 4 e loiro limpo no dia 7" fetchpriority="high"></div>
   <a class="btn" href="#planos">QUERO MEU LOIRO DE VOLTA<small>Completo R$ 27,90 · Básico R$ 19,90</small></a>
-  <p class="mini"><span>✅ Pagamento único</span><span>📩 Recebe na hora no e-mail</span><span>🛡️ 7 dias de garantia</span></p>
+  <p class="mini">Pagamento único · Acesso imediato no e-mail · Garantia de 7 dias</p>
  </div>
 </header>
 
@@ -293,10 +312,10 @@ footer a{color:#fff}
   <span class="kick">SOA FAMILIAR?</span>
   <h2>Já aconteceu com <em>você</em>?</h2>
   <div class="dor">
-   <div data-e="😳"><b>Saiu da piscina e o loiro estava verde</b>Alguns mergulhos no fim de semana e o tom que você pagou no salão sumiu.</div>
-   <div data-e="💸"><b>Voltar ao salão de novo?</b>Mais um horário, mais uma conta e o medo de descolorir de novo.</div>
-   <div data-e="📱"><b>Receita da internet no chute</b>Ketchup, bicarbonato, limão… o cabelo ficou mais seco e o verde continua lá.</div>
-   <div data-e="🙈"><b>Boné e coque o dia todo</b>Foto de chapéu e vergonha de soltar o cabelo no meio do verão.</div>
+   <div data-e="😳"><b>Saiu da piscina com o loiro verde</b>Alguns mergulhos e o tom do salão sumiu.</div>
+   <div data-e="💸"><b>Voltar ao salão de novo?</b>Mais uma conta e medo de descolorir de novo.</div>
+   <div data-e="📱"><b>Receita da internet no chute</b>O cabelo secou e o verde continua lá.</div>
+   <div data-e="🙈"><b>Boné e coque o dia todo</b>Vergonha de soltar o cabelo no verão.</div>
   </div>
  </div>
 </section>
@@ -325,25 +344,37 @@ footer a{color:#fff}
    <div><i>🧪</i><p><b>O cloro ajuda o metal a grudar</b>E ele gruda <b>por fora</b> do fio. Loiro clareado é mais poroso, por isso esverdeia mais rápido.</p></div>
    <div><i>✨</i><p><b>O fio não está queimado</b>Está coberto de resíduo. Tirando o resíduo e neutralizando a cor, o loiro aparece de novo.</p></div>
   </div>
-  <div class="ad" id="ad" style="margin-top:20px">
-   <img src="img/depois.webp" alt="Depois: loiro limpo">
-   <img class="antes" src="img/antes.webp" alt="Antes: loiro esverdeado">
-   <span class="tag" style="left:12px;background:#5aa02c">ANTES</span><span class="tag" style="right:12px;background:var(--azul)">DEPOIS</span>
-   <div class="linha"></div><div class="puxa">⟷</div>
+  <div class="mechafoto"><img src="img/ad-03.webp" width="800" height="800" loading="lazy" alt="Mecha loira esverdeada antes e a mesma mecha loira limpa depois, imagem ilustrativa"></div>
+  <p class="cap">O verde fica por fora do fio. Dá para tirar.</p>
+ </div>
+</section>
+
+<!-- ANTES E DEPOIS (galeria ilustrativa) -->
+<section class="azulbg">
+ <div class="wrap aparece">
+  <span class="kick">ARRASTE PARA O LADO 👉</span>
+  <h2>O verde sai. <em>O loiro volta.</em></h2>
+  <div class="carrossel galad" data-dots="dGal">
+   <div><img src="img/ad-01.webp" width="800" height="800" loading="lazy" alt="Mulher de cabelo longo platinado esverdeado antes e platinado limpo depois, imagem ilustrativa"></div>
+   <div><img src="img/ad-02.webp" width="800" height="800" loading="lazy" alt="Menina de cabelo loiro ondulado esverdeado antes e loiro dourado depois, imagem ilustrativa"></div>
+   <div><img src="img/ad-04.webp" width="800" height="800" loading="lazy" alt="Mulher de cabelo médio com luzes esverdeadas antes e luzes loiras depois, imagem ilustrativa"></div>
+   <div><img src="img/ad-05.webp" width="800" height="800" loading="lazy" alt="Adolescente de rabo de cavalo com pontas verdes antes e loiro limpo depois, ao lado da piscina, imagem ilustrativa"></div>
   </div>
-  <p class="cap">Imagem ilustrativa · arraste para comparar</p>
+  <div class="dots" id="dGal"></div>
+  <p class="cap">Imagens ilustrativas. O resultado varia conforme o tipo de loiro e a intensidade do verde.</p>
+  <a class="btn ctab" href="#planos">QUERO MEU LOIRO DE VOLTA<small>Completo R$ 27,90 · Básico R$ 19,90</small></a>
  </div>
 </section>
 
 <!-- COMO FUNCIONA: 3R + DIAGNÓSTICO -->
-<section class="azulbg">
+<section>
  <div class="wrap aparece">
   <span class="kick">COMO FUNCIONA</span>
   <h2>O <em>Método 3R</em>: Remover, Soltar, Neutralizar</h2>
   <div class="r3">
-   <div><b>1 · Remover</b><small><em>Limpeza antirresíduo:</em> remove o resíduo que fica na superfície do fio.</small></div>
-   <div><b>2 · Soltar</b><small><em>Vitamina C em pó:</em> ajuda a soltar o metal que ficou grudado no fio.</small></div>
-   <div><b>3 · Neutralizar</b><small><em>Matizador rosé:</em> o rosa neutraliza visualmente o verde que sobrar, porque é a cor oposta.</small></div>
+   <div><b>1 · Remover</b><small>Shampoo antirresíduo tira o resíduo da superfície do fio.</small></div>
+   <div><b>2 · Soltar</b><small>Vitamina C em pó ajuda a soltar o metal grudado.</small></div>
+   <div><b>3 · Neutralizar</b><small>Matizador rosé apaga o verde que sobrar.</small></div>
   </div>
 
   <h2 style="margin-top:30px">Qual passo <em>você</em> precisa</h2>
@@ -360,14 +391,22 @@ footer a{color:#fff}
   <div class="mecha">✋ <b>Antes de tudo: o teste de mecha.</b> Aplique o produto numa mecha fina de baixo, perto da nuca, espere o tempo indicado e enxágue. O fio esticou e voltou? Pode seguir. Esticou e não voltou, ou quebrou? Pare. Leva 15 minutos e está explicado na Ficha 04.</div>
 
   <h2 style="margin-top:30px">O que você vai <em>precisar</em></h2>
-  <div class="prod">
-   <div>🧴 Shampoo antirresíduo<span>mercado ou farmácia</span></div>
-   <div>🍊 Vitamina C em pó (ácido ascórbico, sem sabor)<span>farmácia</span></div>
-   <div>🌸 Máscara matizadora rosé<span>farmácia ou loja de cosméticos</span></div>
-   <div>💧 Máscara hidratante<span>mercado</span></div>
-   <div class="tot">Custo estimado de tudo<span>≈ R$ 90 a R$ 150</span></div>
+  <div class="kits">
+   <div class="kitbox">
+    <h3>🧴 Kit inicial</h3>
+    <span class="val">abaixo de R$ 40</span>
+    <ul><li>✔ Shampoo antirresíduo</li><li>✔ Vitamina C em pó (ácido ascórbico, sem sabor)</li></ul>
+    <p>A partir de ~R$ 35 em farmácia. Cobre os passos Remover e Soltar: resolve o loiro natural e muitos casos de verde leve.</p>
+   </div>
+   <div class="kitbox op">
+    <h3>🌸 Kit completo <small style="font-size:15px;font-weight:400">(opcional)</small></h3>
+    <span class="val">+ 2 itens</span>
+    <ul><li>✔ Máscara matizadora rosé</li><li>✔ Máscara de hidratação</li></ul>
+    <p>Para verde médio ou forte, para mechas, luzes e platinado, e para manter o loiro no resto do verão.</p>
+   </div>
   </div>
-  <p class="nota">Estimativa com preços de lojas on-line em dez/2026. Os produtos rendem várias aplicações, e muita gente já tem shampoo e máscara em casa.</p>
+  <p class="nota">Preços de lojas on-line em dez/2026; variam por loja. Os produtos rendem várias aplicações, e muita gente já tem shampoo e máscara em casa.</p>
+  <a class="btn ctab" href="#planos">QUERO MEU LOIRO DE VOLTA<small>Completo R$ 27,90 · Básico R$ 19,90</small></a>
  </div>
 </section>
 
@@ -383,13 +422,13 @@ footer a{color:#fff}
    <div style="border-color:var(--coral)"><b>☀️ Prevenção para o verão inteiro</b><small>antes, durante e depois da piscina, praia × piscina e o que não fazer</small></div>
   </div>
  </div>
- <div class="vitrine"><div class="trilho" style="animation-duration:55s"><img src="img/e-00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-01.webp" alt="Página do material" loading="lazy"><img src="img/e-02.webp" alt="Página do material" loading="lazy"><img src="img/e-04.webp" alt="Página do material" loading="lazy"><img src="img/e-07.webp" alt="Página do material" loading="lazy"><img src="img/e-08.webp" alt="Página do material" loading="lazy"><img src="img/e-09.webp" alt="Página do material" loading="lazy"><img src="img/e-11.webp" alt="Página do material" loading="lazy"><img src="img/e-14.webp" alt="Página do material" loading="lazy"><img src="img/e-00-capa.webp" alt="Página do material" loading="lazy"><img src="img/e-01.webp" alt="Página do material" loading="lazy"><img src="img/e-02.webp" alt="Página do material" loading="lazy"><img src="img/e-04.webp" alt="Página do material" loading="lazy"><img src="img/e-07.webp" alt="Página do material" loading="lazy"><img src="img/e-08.webp" alt="Página do material" loading="lazy"><img src="img/e-09.webp" alt="Página do material" loading="lazy"><img src="img/e-11.webp" alt="Página do material" loading="lazy"><img src="img/e-14.webp" alt="Página do material" loading="lazy"></div></div>
- <div class="wrap"><p class="arraste">✋ encoste o dedo para parar e olhar</p></div>
+ <div class="wrap"><div class="carrossel fichas" data-dots="dFi"><div><img src="img/e-00-capa.webp" width="460" height="575" alt="Capa do Loiro Verde Nunca Mais" loading="lazy"></div><div><img src="img/e-01.webp" width="460" height="575" alt="Ficha 01: por que o loiro fica verde" loading="lazy"></div><div><img src="img/e-02.webp" width="460" height="575" alt="Ficha 02: qual é o seu loiro" loading="lazy"></div><div><img src="img/e-04.webp" width="460" height="575" alt="Ficha 04: o teste de mecha" loading="lazy"></div><div><img src="img/e-07.webp" width="460" height="575" alt="Ficha 07: vitamina C, o preparo" loading="lazy"></div><div><img src="img/e-08.webp" width="460" height="575" alt="Ficha 08: vitamina C, a aplicação" loading="lazy"></div><div><img src="img/e-09.webp" width="460" height="575" alt="Ficha 09: por que o rosa apaga o verde" loading="lazy"></div><div><img src="img/e-11.webp" width="460" height="575" alt="Ficha 11: qual método usar" loading="lazy"></div><div><img src="img/e-14.webp" width="460" height="575" alt="Ficha 14: dia 3 do protocolo" loading="lazy"></div></div><div class="dots" id="dFi"></div></div>
+ <div class="wrap"><p class="arraste">👉 arraste para ver as fichas</p></div>
  <div class="wrap aparece" style="margin-top:22px">
-  <span class="kick">+ 4 BÔNUS NO COMPLETO</span>
+  <span class="kick">+ 4 BÔNUS SÓ NO PLANO COMPLETO</span>
   <p class="lead">Loiro Amarelado Nunca Mais · Cronograma Pós-Verão 30 dias · Lista de Compras Inteligente · Máscaras Caseiras Seguras</p>
  </div>
- <div class="vitrine"><div class="trilho" style="animation-duration:55s"><img src="img/e-b1-00.webp" alt="Página do material" loading="lazy"><img src="img/e-b1-02.webp" alt="Página do material" loading="lazy"><img src="img/e-b1-03.webp" alt="Página do material" loading="lazy"><img src="img/e-b2-00.webp" alt="Página do material" loading="lazy"><img src="img/e-b2-03.webp" alt="Página do material" loading="lazy"><img src="img/e-b3-00.webp" alt="Página do material" loading="lazy"><img src="img/e-b3-03.webp" alt="Página do material" loading="lazy"><img src="img/e-b4-00.webp" alt="Página do material" loading="lazy"><img src="img/e-b4-01.webp" alt="Página do material" loading="lazy"><img src="img/e-b4-03.webp" alt="Página do material" loading="lazy"><img src="img/e-b1-00.webp" alt="Página do material" loading="lazy"><img src="img/e-b1-02.webp" alt="Página do material" loading="lazy"><img src="img/e-b1-03.webp" alt="Página do material" loading="lazy"><img src="img/e-b2-00.webp" alt="Página do material" loading="lazy"><img src="img/e-b2-03.webp" alt="Página do material" loading="lazy"><img src="img/e-b3-00.webp" alt="Página do material" loading="lazy"><img src="img/e-b3-03.webp" alt="Página do material" loading="lazy"><img src="img/e-b4-00.webp" alt="Página do material" loading="lazy"><img src="img/e-b4-01.webp" alt="Página do material" loading="lazy"><img src="img/e-b4-03.webp" alt="Página do material" loading="lazy"></div></div>
+ <div class="wrap"><div class="carrossel fichas" data-dots="dBo"><div><img src="img/e-b1-00.webp" width="460" height="575" alt="Capa do bônus Loiro Amarelado Nunca Mais" loading="lazy"></div><div><img src="img/e-b1-02.webp" width="460" height="575" alt="Página do bônus Loiro Amarelado Nunca Mais" loading="lazy"></div><div><img src="img/e-b2-00.webp" width="460" height="575" alt="Capa do bônus Cronograma Pós-Verão" loading="lazy"></div><div><img src="img/e-b2-03.webp" width="460" height="575" alt="Página do Cronograma Pós-Verão" loading="lazy"></div><div><img src="img/e-b3-00.webp" width="460" height="575" alt="Capa da Lista de Compras Inteligente" loading="lazy"></div><div><img src="img/e-b4-00.webp" width="460" height="575" alt="Capa do bônus Máscaras Caseiras Seguras" loading="lazy"></div><div><img src="img/e-b4-01.webp" width="460" height="575" alt="Página das Máscaras Caseiras Seguras" loading="lazy"></div></div><div class="dots" id="dBo"></div></div>
 </section>
 
 <!-- DEPOIS / DESEJO -->
@@ -403,6 +442,7 @@ footer a{color:#fff}
    <div>🧢 Aposentar o boné e o coque de esconder o verde</div>
    <div>🛡️ Saber prevenir: as fichas de prevenção valem para a temporada inteira</div>
   </div>
+  <a class="btn ctab" href="#planos">QUERO MEU LOIRO DE VOLTA<small>Completo R$ 27,90 · Básico R$ 19,90</small></a>
  </div>
 </section>
 
@@ -442,29 +482,32 @@ footer a{color:#fff}
  <div class="wrap">
   <h2>Escolha o <em>seu plano</em></h2>
   <div class="planos">
+   <div class="prazo">⏰ Oferta acaba em<br><span class="relogio" data-relogio data-grande><span>29<small>min</small></span><span>00<small>seg</small></span></span></div>
    <div class="plano top">
-    <div class="selo">⭐ RECOMENDADO</div>
+    <div class="selo">⭐ MAIS ESCOLHIDO</div>
     <h3>Completo</h3>
-    <img class="capa" src="img/capa.webp" alt="" loading="lazy">
+    <img class="capa" src="img/capa.webp" alt="Capa do Loiro Verde Nunca Mais" loading="lazy">
     <ul>
-     <li>✅ Loiro Verde Nunca Mais (26 fichas)</li>
-     <li>🎁 Loiro Amarelado Nunca Mais <em>R$ 9,90</em></li>
-     <li>🎁 Cronograma Pós-Verão 30 Dias <em>R$ 9,90</em></li>
-     <li>🎁 Lista de Compras Inteligente <em>R$ 7,90</em></li>
-     <li>🎁 Máscaras Caseiras Seguras <em>R$ 7,90</em></li>
+     <li>✔ Loiro Verde Nunca Mais (26 fichas)</li>
+     <li>✔ 🎁 Loiro Amarelado Nunca Mais <em>R$ 9,90</em></li>
+     <li>✔ 🎁 Cronograma Pós-Verão 30 Dias <em>R$ 9,90</em></li>
+     <li>✔ 🎁 Lista de Compras Inteligente <em>R$ 7,90</em></li>
+     <li>✔ 🎁 Máscaras Caseiras Seguras <em>R$ 7,90</em></li>
+     <li>✔ Acesso vitalício</li>
     </ul>
     <div class="preco"><s>de R$ 55,50</s><b><sup>R$</sup>27,90</b><small>pagamento único · acesso pra sempre</small></div>
     <a class="btn" href="#" data-checkout="completo">QUERO O COMPLETO · R$ 27,90<small>recebe na hora</small></a>
     <div class="seguro"><span>🔒 Compra segura</span><span>💳 Pix ou cartão</span><span>🛡️ 7 dias</span></div>
    </div>
+   <p class="dif">Por R$ 8 a mais você leva os 4 bônus (valem R$ 35,60).</p>
    <div class="plano">
     <h3>Básico</h3>
     <ul>
-     <li>✅ Loiro Verde Nunca Mais (26 fichas)</li>
-     <li class="no">4 bônus</li>
+     <li>✔ Loiro Verde Nunca Mais (26 fichas)</li>
+     <li class="no">✖ Sem os 4 bônus</li>
     </ul>
     <div class="preco"><b><sup>R$</sup>19,90</b><small>pagamento único</small></div>
-    <a class="btn azul" href="#" data-checkout="basico">QUERO O BÁSICO · R$ 19,90</a>
+    <a class="btn azul" href="#" data-upsell>QUERO O BÁSICO · R$ 19,90</a>
    </div>
   </div>
  </div>
@@ -491,12 +534,12 @@ footer a{color:#fff}
 <section>
  <div class="wrap">
   <h2>Perguntas <em>frequentes</em></h2>
-  <details><summary>Como eu recebo?</summary><p>Logo depois da compra chega no seu e-mail o link para baixar as fichas em PDF. É só abrir no celular. No checkout dá para escolher receber também pelo WhatsApp.</p></details>
+  <details><summary>Em quanto tempo recebo?</summary><p>Na hora, no e-mail da compra (e pelo WhatsApp, se você quiser). As fichas são em PDF, para abrir no celular.</p></details>
   <details><summary>Serve pro meu loiro?</summary><p>Serve para loiro natural, mechas, luzes, platinado, descolorido e grisalho. A tabela de diagnóstico mostra o caminho de cada tipo.</p></details>
   <details><summary>Funciona em cabelo com química ou progressiva?</summary><p>Depende de quando foi feita. Se você fez descoloração, progressiva ou tintura nos últimos 15 dias, as fichas orientam a usar só a limpeza leve e esperar. Depois disso, siga a tabela, sempre com o teste de mecha antes. Fio muito fragilizado é caso para o salão, e a Ficha 25 explica como reconhecer.</p></details>
-  <details><summary>Posso usar na minha filha?</summary><p>As fichas foram pensadas para cabelo adulto. Em criança, use no máximo a limpeza leve e a prevenção (molhar antes, proteger e enxaguar depois), sempre com o teste de mecha e sem deixar produto no couro cabeludo. Couro cabeludo sensível, irritado ou com ferida? Não aplique e procure orientação profissional.</p></details>
+  <details><summary>Pode usar em criança?</summary><p>Sim, com um adulto aplicando e só com o passo Remover (o mais suave), sempre com teste de mecha antes. Matizador e vitamina C ficam para adultos. Couro cabeludo irritado ou com ferida? Não aplique.</p></details>
   <details><summary>Em quanto tempo vejo diferença?</summary><p>Muita gente nota diferença já nas primeiras lavagens, mas varia com o tipo de loiro e a intensidade do verde. Verde forte pode precisar da segunda rodada do protocolo, e em alguns casos o melhor é procurar um profissional.</p></details>
-  <details><summary>Quais produtos eu preciso comprar?</summary><p>Shampoo antirresíduo, vitamina C em pó, matizador rosé e uma máscara hidratante, de mercado e farmácia. Estimativa total: R$ 90 a R$ 150, e rende várias aplicações.</p></details>
+  <details><summary>Quais produtos eu preciso comprar?</summary><p>Para começar, só shampoo antirresíduo e vitamina C em pó: a partir de ~R$ 35 em farmácia. Matizador rosé e máscara de hidratação são opcionais, para verde médio ou forte, mechas e platinado.</p></details>
   <details><summary>Vai estragar o meu cabelo?</summary><p>Os métodos não descolorem o fio. Mesmo assim, comece sempre pelo teste de mecha, que leva 15 minutos e mostra se o seu cabelo está pronto.</p></details>
   <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir e devolvemos 100% do valor.</p></details>
  </div>
@@ -517,13 +560,27 @@ footer a{color:#fff}
  <p style="margin-top:8px">Suporte: <a href="#" data-suporte>WhatsApp</a></p>
 </footer>
 
-<!-- POP-UP DE SAÍDA (downsell): único lugar com preço diferente -->
+<!-- POP-UP 1: clicou no Básico -> oferta do Completo -->
+<div class="modal" id="mUp" hidden>
+ <div class="caixa">
+  <button class="fecha" data-fecha aria-label="Fechar">✕</button>
+  <span class="pill">⚠️ ESPERA! OFERTA SÓ NESTA TELA</span>
+  <h3>Leve o <em>Completo</em> por só <b>+R$ 3</b></h3>
+  <img src="img/capa.webp" alt="Capa do Loiro Verde Nunca Mais" class="mcapa">
+  <p>As 26 fichas <b>e os 4 bônus</b>: Loiro Amarelado Nunca Mais, Cronograma Pós-Verão, Lista de Compras e Máscaras Caseiras.</p>
+  <div class="mpreco"><s>R$ 27,90</s><b>R$ 22,90</b></div>
+  <a class="btn" href="#" data-checkout="upgrade">SIM, QUERO O COMPLETO POR R$ 22,90</a>
+  <a class="nao" href="#" data-checkout="basico">Não, quero só o básico por R$ 19,90</a>
+ </div>
+</div>
+
+<!-- POP-UP 2: vai sair da página -->
 <div class="modal" id="mSai" hidden>
  <div class="caixa">
   <button class="fecha" data-fecha aria-label="Fechar">✕</button>
-  <span class="pill" style="background:var(--coral);color:#fff">🎁 ANTES DE VOCÊ IR</span>
+  <span class="pill" style="background:var(--coral);color:#fff">🎁 PRESENTE ANTES DE VOCÊ IR</span>
   <h3>Tudo por <em>R$ 14,90</em></h3>
-  <img src="img/capa.webp" alt="" class="mcapa">
+  <img src="img/capa.webp" alt="Capa do Loiro Verde Nunca Mais" class="mcapa">
   <p>O plano <b>Completo</b>, com as 26 fichas e os 4 bônus, com desconto só nesta tela.</p>
   <div class="mpreco"><s>R$ 27,90</s><b>R$ 14,90</b></div>
   <a class="btn" href="#" data-checkout="saida">QUERO TUDO POR R$ 14,90</a>
@@ -539,10 +596,12 @@ const $ = id => document.getElementById(id);
 const CONFIG = {
   checkout: {                         // links da Cakto
     completo: 'https://pay.cakto.com.br/wjzwhna',   // botão do plano Completo
-    basico:   'https://pay.cakto.com.br/bfzjugv',   // botão do plano Básico
+    basico:   'https://pay.cakto.com.br/bfzjugv',   // "não, quero só o básico"
+    upgrade:  'https://pay.cakto.com.br/3ap95ti',   // pop-up de quem clicou no Básico: Completo R$ 22,90
     saida:    'https://pay.cakto.com.br/uj6e5ib'    // pop-up de saída
   },
   suporte: 'https://wa.me/5511994224290',   // seu WhatsApp
+  minutos: 29,                              // cronômetro, conta a partir da 1ª visita; ao zerar vira "Oferta válida somente hoje"
   // Prints REAIS de clientes (com autorização). Coloque os arquivos em img/ e liste aqui.
   // Enquanto estiver vazio, a seção de depoimentos fica escondida.
   depoimentos: [
@@ -559,15 +618,24 @@ const CONFIG = {
 document.querySelectorAll('[data-checkout]').forEach(a => { a.href = CONFIG.checkout[a.dataset.checkout] + location.search; });
 document.querySelectorAll('[data-suporte]').forEach(a => a.href = CONFIG.suporte);
 
-// antes/depois arrastável
-const ad = document.getElementById('ad');
-const mover = x => { const r = ad.getBoundingClientRect(); ad.style.setProperty('--p', Math.min(100, Math.max(0, (x - r.left) / r.width * 100)) + '%'); };
-ad.addEventListener('pointerdown', e => { ad.setPointerCapture(e.pointerId); mover(e.clientX); });
-ad.addEventListener('pointermove', e => { if (ad.hasPointerCapture(e.pointerId)) mover(e.clientX); });
-// dica animada: mexe sozinho até a pessoa tocar
-let t0 = performance.now(), dica = true;
-ad.addEventListener('pointerdown', () => dica = false, { once: true });
-(function anima(t) { if (!dica) return; ad.style.setProperty('--p', (50 + 28 * Math.sin((t - t0) / 700)) + '%'); requestAnimationFrame(anima); })(t0);
+// cronômetro (29 min a partir da 1ª visita; recarregar não zera; ao zerar fica "válida somente hoje")
+let inicio = Date.now();
+try { inicio = +localStorage.getItem('loiro_inicio29') || Date.now(); localStorage.setItem('loiro_inicio29', inicio); } catch (e) {}
+const fimT = inicio + CONFIG.minutos * 60000, z = n => String(n).padStart(2, '0');
+let expirou = false;
+function hoje() {
+  if (expirou) return; expirou = true;
+  document.querySelectorAll('.topbar').forEach(t => { t.classList.remove('acabando'); t.innerHTML = '⏰ <span>Oferta válida <b>somente hoje</b></span>'; });
+  document.querySelectorAll('.prazo').forEach(p => p.innerHTML = '⏰ Últimas horas<br><b style="font-size:24px;letter-spacing:.5px">OFERTA VÁLIDA SOMENTE HOJE</b>');
+}
+function tic() {
+  if (expirou) return;
+  const s = Math.max(0, Math.floor((fimT - Date.now()) / 1000));
+  if (s === 0) return hoje();
+  document.querySelectorAll('[data-relogio]').forEach(r => { const v = [Math.floor(s / 60), s % 60]; [...r.children].forEach((el, i) => el.firstChild.nodeValue = z(v[i])); });
+  document.querySelectorAll('.topbar').forEach(t => t.classList.toggle('acabando', s < 300));
+}
+tic(); setInterval(tic, 1000);
 
 // depoimentos reais
 if (CONFIG.depoimentos.length) {
@@ -618,6 +686,7 @@ new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !viuPla
 // Meta Pixel: InitiateCheckout no clique de cada botão de checkout (espera 300 ms antes de ir)
 const PLANOS = {
   basico:   { value: 19.90, content_name: 'Loiro Verde - Básico' },
+  upgrade:  { value: 22.90, content_name: 'Loiro Verde - Completo (pop-up do Básico)' },
   completo: { value: 27.90, content_name: 'Loiro Verde - Completo' },
   saida:    { value: 14.90, content_name: 'Loiro Verde - Completo (pop-up de saída)' }
 };
@@ -637,12 +706,14 @@ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click
 }));
 
 // ===== POP-UPS =====
-const abre = id => { ev('popup_saida_aberto'); $(id).hidden = false; document.body.style.overflow = 'hidden'; };
+const abre = id => { ev(id === 'mUp' ? 'popup_upsell_aberto' : 'popup_saida_aberto'); $(id).hidden = false; document.body.style.overflow = 'hidden'; };
 const fecha = m => { m.hidden = true; document.body.style.overflow = ''; };
 document.querySelectorAll('.modal').forEach(m => {
   m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-fecha]')) { e.preventDefault(); fecha(m); } });
 });
 let indoPagar = false;
+// 1) clicou no Básico -> oferta do Completo por R$ 22,90
+document.querySelectorAll('[data-upsell]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ev('clicou_basico'); abre('mUp'); }));
 document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', () => { indoPagar = true; }));
 // 2) saída: só quando a pessoa tenta sair. Aparece uma vez; na segunda tentativa ela sai normalmente.
 let saidaMostrada = false;
