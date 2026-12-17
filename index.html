@@ -268,6 +268,26 @@ footer a{color:#fff}
 .micro{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:14px;font-weight:700}
 .prazoreal{margin-top:6px;font-weight:700}
 .topbar.est{background:var(--tinta)}
+
+/* ===== carrossel padrão (v3) ===== */
+.car{position:relative;margin-top:10px}
+.car .pista{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px;-webkit-overflow-scrolling:touch}
+.car .pista::-webkit-scrollbar{display:none}
+.car .pista>figure{flex:0 0 80%;scroll-snap-align:center;position:relative;margin:0}
+.car.alto .pista>figure{flex-basis:65%}
+.car figure img{width:100%;height:auto;object-fit:contain;border-radius:16px;background:#fff;box-shadow:0 8px 18px #0b3d5c26;display:block}
+.car .seta{display:none;position:absolute;top:45%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px #0b3d5c40;font-size:28px;line-height:1;color:var(--azul-esc);cursor:pointer;z-index:2}
+.car .seta.e{left:-22px}.car .seta.d{right:-22px}
+@media(min-width:760px){.car .pista>figure,.car.alto .pista>figure{flex-basis:calc((100% - 24px)/3)}.car .seta{display:block}}
+.car .pts{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.car .pts i{width:8px;height:8px;border-radius:50%;background:#cfe9f5;transition:.2s}
+.car .pts i.on{background:var(--azul);width:22px;border-radius:5px}
+.arr{text-align:center;font-size:16px;font-weight:700;color:var(--azul-esc);margin-top:6px}
+.car .etq{position:absolute;top:8px;right:8px;left:auto;font-size:12px!important;line-height:1.2;font-weight:700;padding:3px 9px;border-radius:20px;box-shadow:0 2px 6px #0003;color:#fff;background:var(--azul);z-index:1}
+.car .etq.bo{background:var(--amarelo);color:#5a4300}
+.fotoi{margin-top:16px;border-radius:20px;overflow:hidden;border:5px solid #fff;box-shadow:0 10px 24px #0b3d5c26;background:#fff}
+.fotoi img{width:100%;height:auto;display:block}
+.cap,.nota,.micro,.risco,.mini{font-size:16px}
 </style>
 </head>
 <body>
@@ -287,6 +307,8 @@ footer a{color:#fff}
   </div>
   <a class="btn" href="#planos">QUERO A PISCINA LIBERADA<small>a partir de R$ 27,90</small></a>
   <p class="micro"><span>🚫💧 Sem trocar a água</span><span>🛒 2 produtos de mercado</span><span>🛡️ Garantia de 7 dias</span></p>
+  <div class="fotoi"><img src="img/pad-06.webp" width="800" height="800" alt="Linha do tempo ilustrativa da piscina inflável: água verde no dia 1, turva no dia 2 e azul no dia 3"></div>
+  <p class="cap">Imagem ilustrativa</p>
   <!-- PRAZO REAL DA OFERTA: fica escondido até você preencher CONFIG.prazoOferta no script (ex.: '31/01/2027') -->
   <p class="mini prazoreal" data-prazo hidden></p>
  </div>
@@ -323,6 +345,8 @@ footer a{color:#fff}
    <div><i>🔁</i><p><b>Trocar a água só reinicia o ciclo.</b> O que resolve é o produto certo, na ordem certa e na dose certa pro tamanho da sua piscina, mais uma rotina simples.</p></div>
   </div>
   <p class="nota" style="text-align:center">Cada dia de sol sem tratamento deixa a água mais verde, e as férias passam rápido.</p>
+  <div class="fotoi"><img src="img/pad-05.webp" width="800" height="800" loading="lazy" alt="Copo com água verde da piscina antes e copo com água transparente depois, imagem ilustrativa"></div>
+  <p class="cap">O verde são algas. Com a dose certa, a água volta a ficar transparente.</p>
   <p class="ponte">É exatamente isso que as fichas te mostram, passo a passo.</p>
  </div>
 </section>
@@ -334,7 +358,7 @@ footer a{color:#fff}
   <h2><em>Método Água Azul</em> em 4 Pontos</h2>
   <div class="m4">
    <div><b>1 · O QUE usar</b><small>Só 2 produtos de mercado: o <b>cloro</b> elimina algas e bactérias, e o <b>clarificante</b> junta a sujeira fina pra água deixar de ficar turva.</small></div>
-   <div><b>2 · EM QUE ORDEM</b><small>A ordem errada desperdiça produto e deixa a água turva.</small></div>
+   <div><b>2 · EM QUE ORDEM</b><small>Primeiro tirar o que boia e esfregar, depois o cloro (mata as algas), em seguida o clarificante se a água ficar turva (junta a sujeira fina) e por último a limpeza do fundo.</small></div>
    <div><b>3 · QUANTO colocar</b><small>A dose é calculada pelo tamanho da piscina. As fichas trazem uma tabela por litragem.</small></div>
    <div><b>4 · QUANTO esperar</b><small>O tempo certo antes de liberar pras crianças.</small></div>
   </div>
@@ -351,16 +375,10 @@ footer a{color:#fff}
 <!-- 6. ANTES/DEPOIS -->
 <section class="azulbg">
  <div class="wrap aparece">
-  <span class="kick">ARRASTE E VEJA 👆</span>
-  <h2>Do pântano ao <em>azulzinho</em>. Sem trocar a água.</h2>
-  <!-- FOTO REAL: troque img/antes.webp e img/depois.webp por fotos reais de cliente (com autorização) e apague a legenda "Imagem ilustrativa" abaixo -->
-  <div class="ad" id="ad">
-   <img src="img/depois.webp" alt="Depois: água azul">
-   <img class="antes" src="img/antes.webp" alt="Antes: água verde">
-   <span class="tag" style="left:12px;background:#5aa02c">ANTES</span><span class="tag" style="right:12px;background:var(--azul)">DEPOIS</span>
-   <div class="linha"></div><div class="puxa">⟷</div>
-  </div>
-  <p class="cap">Imagem ilustrativa</p>
+  <h2>A água verde vira azul. <em>Sem esvaziar.</em></h2>
+  <p class="arr">Arraste para o lado 👉</p><div class="car"><button class="seta e" aria-label="Anterior">‹</button><div class="pista"><figure><img src="img/pad-02.webp" width="800" height="800" loading="lazy" alt="Piscina estruturada retangular com água verde antes e azul depois, imagem ilustrativa"></figure><figure><img src="img/pad-03.webp" width="800" height="800" loading="lazy" alt="Piscininha infantil com água turva antes e limpa com brinquedos depois, imagem ilustrativa"></figure><figure><img src="img/pad-04.webp" width="800" height="800" loading="lazy" alt="Piscina inflável vista de cima com manchas verdes antes e azul limpa depois, imagem ilustrativa"></figure></div><button class="seta d" aria-label="Próxima">›</button><div class="pts"></div></div>
+  <p class="cap">Imagens ilustrativas. O tempo varia conforme o estado da água.</p>
+  <a class="btn" href="#planos" style="margin-top:16px">QUERO A PISCINA LIBERADA<small>a partir de R$ 27,90</small></a>
  </div>
 </section>
 
@@ -393,16 +411,13 @@ footer a{color:#fff}
  </div>
 </section>
 
-<!-- 9. PRÉVIA (CARROSSEL) -->
+<!-- 9. FICHAS E BÔNUS POR DENTRO (um carrossel só, ordem misturada de propósito) -->
 <section>
  <div class="wrap aparece">
   <span class="kick">PÁGINAS DE VERDADE</span>
-  <h2>Veja as fichas <em>por dentro</em></h2>
-  <p class="lead">Do jeitinho que você vai receber no celular 👇</p>
+  <h2>Veja as fichas e os bônus <em>por dentro</em></h2>
+  <p class="arr">Arraste para o lado 👉</p><div class="car alto"><button class="seta e" aria-label="Anterior">‹</button><div class="pista"><figure><span class="etq">FICHA</span><img src="img/e-p05.webp" width="460" height="575" loading="lazy" alt="Ficha 05: olhe a água e descubra o problema"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-br01.webp" width="460" height="575" loading="lazy" alt="Bônus 20 Brincadeiras de Água: brincadeiras dentro da piscininha"></figure><figure><span class="etq">FICHA</span><img src="img/e-p06.webp" width="460" height="575" loading="lazy" alt="Ficha 06: ficou verde? Não esvazie, passo a passo"></figure><figure><span class="etq">FICHA</span><img src="img/e-p07.webp" width="460" height="575" loading="lazy" alt="Ficha 07: água verde-escura, parecendo pântano"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-4-01.webp" width="460" height="575" loading="lazy" alt="Bônus Tabela de Litragem: quantos litros tem a sua piscina"></figure><figure><span class="etq">FICHA</span><img src="img/e-p08.webp" width="460" height="575" loading="lazy" alt="Ficha 08: água turva, sem enxergar o fundo"></figure><figure><span class="etq">FICHA</span><img src="img/e-p10.webp" width="460" height="575" loading="lazy" alt="Ficha 10: o aspirador caseiro de mangueira"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-5-01.webp" width="460" height="575" loading="lazy" alt="Bônus Calendário das Férias: a rotina da piscina na semana"></figure><figure><span class="etq">FICHA</span><img src="img/e-p17.webp" width="460" height="575" loading="lazy" alt="Ficha 17: a rotina de 2 minutos por dia"></figure><figure><span class="etq">FICHA</span><img src="img/e-p18.webp" width="460" height="575" loading="lazy" alt="Ficha 18: quando liberar o banho"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-3-01.webp" width="460" height="575" loading="lazy" alt="Bônus Plaquinhas da Piscina: regras para imprimir"></figure><figure><span class="etq">FICHA</span><img src="img/e-p26.webp" width="460" height="575" loading="lazy" alt="Ficha 26: as regras de ouro com crianças"></figure></div><button class="seta d" aria-label="Próxima">›</button><div class="pts"></div></div>
  </div>
- <div class="vitrine"><div class="trilho" style="animation-duration:55s"><img src="img/e-p00-capa.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p02.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p06.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p10.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p14.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p18.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p22.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p26.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p30.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p00-capa.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p02.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p06.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p10.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p14.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p18.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p22.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p26.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p30.webp" alt="Página das fichas" loading="lazy"></div></div>
- <div class="vitrine"><div class="trilho volta" style="animation-duration:60s"><img src="img/e-p01.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p07.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p11.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p13.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p17.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p04.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p24.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p06.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p10.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p01.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p07.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p11.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p13.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p17.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p04.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p24.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p06.webp" alt="Página das fichas" loading="lazy"><img src="img/e-p10.webp" alt="Página das fichas" loading="lazy"></div></div>
- <div class="wrap"><p class="arraste">✋ encoste o dedo para parar e olhar</p></div>
 </section>
 
 <!-- 10. CONTEÚDO + BÔNUS -->
@@ -417,11 +432,9 @@ footer a{color:#fff}
   </div>
   <span class="kick" style="margin-top:26px;display:block">SÓ NO PLANO COMPLETO</span>
   <h2>E ainda leva <em>5 bônus</em></h2>
-  <p class="lead">Começando pelo queridinho das crianças: <b>20 Brincadeiras de Água</b> 💦</p>
+  <p class="lead">20 Brincadeiras de Água · Calendário das Férias · Plaquinhas da Piscina · Montar, Consertar e Guardar · Tabela de Litragem</p>
+  <details class="lista30"><summary>📋 O que tem em cada ficha (as 30) ▾</summary><h4>📏 Comece por aqui</h4><ol start="1"><li>Quantos litros tem a sua piscininha?</li><li>O kit da piscina limpinha</li><li>Onde montar a piscininha</li><li>Encheu agora? Faça isso primeiro</li><li>Olhe a água e descubra o problema</li></ol><h4>🟢 Resgate da água</h4><ol start="6"><li>Ficou verde? Não esvazie!</li><li>Verde escura, parecendo pântano</li><li>Água turva, sem enxergar o fundo</li><li>Sujeira juntou no fundo?</li><li>O aspirador caseiro de mangueira</li><li>O redemoinho da bacia</li><li>Folhas e bichinhos boiando</li><li>Choveu forte? Faça isso</li><li>Cheiro forte de cloro ou olho ardendo</li><li>Parede escorregadia (limo)</li><li>Mancha branca no vinil</li></ol><h4>⏱️ Rotina de 2 minutos</h4><ol start="17"><li>A rotina de 2 minutos por dia</li><li>Quando liberar o banho</li><li>Cobrir à noite muda tudo</li><li>Dia de vento: prenda a lona</li><li>Fita de teste: como ler</li><li>A semana da piscina limpinha</li><li>A água baixou? Complete certo</li><li>Pés limpos, água limpa</li><li>Vai ter visita no fim de semana?</li></ol><h4>🛟 Segurança com as crianças</h4><ol start="26"><li>As regras de ouro com crianças</li><li>Produto de piscina longe das crianças</li><li>Quando vale a pena trocar a água</li><li>Piscina parada vira criadouro</li><li>Espuma ou gordura na água</li></ol></details>
  </div>
- <div class="vitrine"><div class="trilho" style="animation-duration:40s"><img src="img/e-br00-capa.webp" alt="Página das fichas" loading="lazy"><img src="img/e-br01.webp" alt="Página das fichas" loading="lazy"><img src="img/e-br02.webp" alt="Página das fichas" loading="lazy"><img src="img/e-br03.webp" alt="Página das fichas" loading="lazy"><img src="img/e-br04.webp" alt="Página das fichas" loading="lazy"><img src="img/e-br00-capa.webp" alt="Página das fichas" loading="lazy"><img src="img/e-br01.webp" alt="Página das fichas" loading="lazy"><img src="img/e-br02.webp" alt="Página das fichas" loading="lazy"><img src="img/e-br03.webp" alt="Página das fichas" loading="lazy"><img src="img/e-br04.webp" alt="Página das fichas" loading="lazy"></div></div>
- <div class="wrap"><p class="lead" style="margin:16px 0 6px">E mais: calendário das férias, plaquinhas, montar e consertar e tabela de litragem.</p></div>
- <div class="vitrine"><div class="trilho volta" style="animation-duration:55s"><img src="img/e-bonus-5-00-capa.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-5-01.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-3-00-capa.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-3-01.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-3-03.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-1-00-capa.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-1-01.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-1-03.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-4-00-capa.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-4-01.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-5-00-capa.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-5-01.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-3-00-capa.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-3-01.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-3-03.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-1-00-capa.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-1-01.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-1-03.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-4-00-capa.webp" alt="Página das fichas" loading="lazy"><img src="img/e-bonus-4-01.webp" alt="Página das fichas" loading="lazy"></div></div>
 </section>
 
 <!-- 11. O DEPOIS -->
@@ -452,33 +465,14 @@ footer a{color:#fff}
  </div>
 </section>
 
-<!-- 13. PROVA -->
-<section id="prova">
- <div class="wrap aparece">
-  <!-- ===== DEPOIMENTOS REAIS: seção escondida até haver conteúdo REAL =====
-       Para ativar: preencha os 3 cards abaixo e mude CONFIG.mostrarDepoimentos para true no script.
-       NUNCA use depoimento, nome ou foto inventados. -->
-  <div id="familias" hidden>
-   <span class="kick">QUEM JÁ USOU</span>
-   <h2>Famílias que já <em>liberaram a piscina</em></h2>
-   <div class="dor">
-    <!-- PREENCHER COM DEPOIMENTO REAL --><div data-e="💬"><b>[NOME], [CIDADE]</b>[TEXTO DO DEPOIMENTO] <!-- foto da cliente: img/depo-1.webp · antes/depois da piscina: img/depo-1-antes.webp e img/depo-1-depois.webp --></div>
-    <!-- PREENCHER COM DEPOIMENTO REAL --><div data-e="💬"><b>[NOME], [CIDADE]</b>[TEXTO DO DEPOIMENTO]</div>
-    <!-- PREENCHER COM DEPOIMENTO REAL --><div data-e="💬"><b>[NOME], [CIDADE]</b>[TEXTO DO DEPOIMENTO]</div>
-   </div>
-   <!-- PROVA VERIFICÁVEL (opcional): nº real de vendas, avaliação da plataforma ou prints autorizados entram aqui -->
-  </div>
-  <!-- prints de mensagens reais (CONFIG.depoimentos) aparecem nesta esteira -->
-  <div id="depoimentos" hidden><div class="vitrine zap"><div class="trilho" id="zap"></div></div></div>
-
-  <span class="kick">TRANSPARÊNCIA</span>
-  <h2>Veja 3 fichas <em>por dentro</em></h2>
-  <div class="previa">
-   <img src="img/e-p05.webp" alt="Ficha 05: olhe a água e descubra o problema" loading="lazy">
-   <img src="img/e-p06.webp" alt="Ficha 06: ficou verde? Não esvazie" loading="lazy">
-   <img src="img/e-p18.webp" alt="Ficha 18: quando liberar o banho" loading="lazy">
-  </div>
-  <details class="lista30"><summary>📋 O que tem em cada ficha (as 30) ▾</summary><h4>📏 Comece por aqui</h4><ol start="1"><li>Quantos litros tem a sua piscininha?</li><li>O kit da piscina limpinha</li><li>Onde montar a piscininha</li><li>Encheu agora? Faça isso primeiro</li><li>Olhe a água e descubra o problema</li></ol><h4>🟢 Resgate da água</h4><ol start="6"><li>Ficou verde? Não esvazie!</li><li>Verde escura, parecendo pântano</li><li>Água turva, sem enxergar o fundo</li><li>Sujeira juntou no fundo?</li><li>O aspirador caseiro de mangueira</li><li>O redemoinho da bacia</li><li>Folhas e bichinhos boiando</li><li>Choveu forte? Faça isso</li><li>Cheiro forte de cloro ou olho ardendo</li><li>Parede escorregadia (limo)</li><li>Mancha branca no vinil</li></ol><h4>⏱️ Rotina de 2 minutos</h4><ol start="17"><li>A rotina de 2 minutos por dia</li><li>Quando liberar o banho</li><li>Cobrir à noite muda tudo</li><li>Dia de vento: prenda a lona</li><li>Fita de teste: como ler</li><li>A semana da piscina limpinha</li><li>A água baixou? Complete certo</li><li>Pés limpos, água limpa</li><li>Vai ter visita no fim de semana?</li></ol><h4>🛟 Segurança com as crianças</h4><ol start="26"><li>As regras de ouro com crianças</li><li>Produto de piscina longe das crianças</li><li>Quando vale a pena trocar a água</li><li>Piscina parada vira criadouro</li><li>Espuma ou gordura na água</li></ol></details>
+<!-- 13. PROVA: espaço reservado para depoimentos REAIS.
+     Fica escondido até haver prints/depoimentos reais (com autorização): coloque os arquivos em img/ e liste em CONFIG.depoimentos.
+     Nunca use depoimento, nome, foto ou conversa inventados. -->
+<section id="prova" hidden>
+ <div class="wrap">
+  <span class="kick">QUEM JÁ USOU</span>
+  <h2>Famílias que já <em>liberaram a piscina</em></h2>
+  <div id="depoimentos"><div class="vitrine zap"><div class="trilho" id="zap"></div></div></div>
  </div>
 </section>
 
@@ -506,12 +500,13 @@ footer a{color:#fff}
     <h3>Completo</h3>
     <img class="capa" src="img/capa.webp" alt="Capa das fichas da Piscina Limpinha" loading="lazy">
     <ul>
-     <li>✅ 30 fichas do Método Água Azul em 4 Pontos</li>
-     <li>🎁 Montar, Consertar e Guardar <em>R$ 9,90</em></li>
-     <li>🎁 20 Brincadeiras de Água <em>R$ 9,90</em></li>
-     <li>🎁 Plaquinhas da Piscina <em>R$ 9,90</em></li>
-     <li>🎁 Tabela de Litragem <em>R$ 9,90</em></li>
-     <li>🎁 Calendário das Férias <em>R$ 9,90</em></li>
+     <li>✔ 30 fichas do Método Água Azul em 4 Pontos</li>
+     <li>✔ 🎁 Montar, Consertar e Guardar <em>R$ 9,90</em></li>
+     <li>✔ 🎁 20 Brincadeiras de Água <em>R$ 9,90</em></li>
+     <li>✔ 🎁 Plaquinhas da Piscina <em>R$ 9,90</em></li>
+     <li>✔ 🎁 Tabela de Litragem <em>R$ 9,90</em></li>
+     <li>✔ 🎁 Calendário das Férias <em>R$ 9,90</em></li>
+     <li>✔ Acesso vitalício</li>
     </ul>
     <div class="preco"><s>separado: R$ 77,40</s><b><sup>R$</sup>37,90</b><small>pagamento único · acesso pra sempre</small></div>
     <p class="dif">Por só R$ 10 a mais você leva os 5 bônus</p>
@@ -522,8 +517,8 @@ footer a{color:#fff}
    <div class="plano">
     <h3>Básico</h3>
     <ul>
-     <li>✅ 30 fichas do Método Água Azul em 4 Pontos</li>
-     <li class="no">5 bônus</li>
+     <li>✔ 30 fichas do Método Água Azul em 4 Pontos</li>
+     <li class="no">✖ Sem os 5 bônus</li>
     </ul>
     <div class="preco"><b><sup>R$</sup>27,90</b><small>pagamento único</small></div>
     <a class="btn azul" href="#" data-upsell>QUERO O BÁSICO · R$ 27,90</a>
@@ -580,7 +575,7 @@ footer a{color:#fff}
 <footer>
  <p>Piscina Limpinha · Método Água Azul em 4 Pontos · Produto digital (PDF)</p>
  <p style="margin-top:8px">As fichas não substituem as instruções do fabricante. Siga sempre o rótulo dos produtos, mantenha as crianças fora da água durante o tratamento, guarde os produtos longe do alcance delas e mantenha sempre a supervisão de um adulto. Imagens ilustrativas.</p>
- <p style="margin-top:8px">Suporte: <a href="#" data-suporte>WhatsApp</a></p>
+ <p style="margin-top:8px">Suporte: <a href="https://wa.me/5511994224290" data-suporte>WhatsApp</a></p>
 </footer>
 
 <!-- POP-UP 1: clicou no Básico -> Completo por +R$ 5 -->
@@ -626,7 +621,6 @@ const CONFIG = {
   suporte: 'https://wa.me/5511994224290',   // seu WhatsApp
   minutos: 29,              // cronômetro do topo, conta a partir da 1ª visita; ao zerar vira "Oferta válida somente hoje"
   prazoOferta: '',          // [PREENCHER] data REAL e igual pra todos, ex.: '31/01/2027'. Vazio = não mostra prazo.
-  mostrarDepoimentos: false, // [PREENCHER] mude para true só depois de colocar depoimentos REAIS na seção "Famílias"
   // Prints REAIS de mensagens de clientes (com autorização). Vazio = esteira escondida.
   depoimentos: [
     // 'img/depo-1.webp', 'img/depo-2.webp'
@@ -661,23 +655,12 @@ const vsl = $('vsl'), vv = $('vslv');
 $('som').onclick = () => { ev('vsl_ligou_som'); vv.muted = false; vv.loop = false; vv.currentTime = 0; vv.play(); vsl.classList.add('tocando'); };
 vv.addEventListener('click', () => { if (!vv.muted) vv.paused ? vv.play() : vv.pause(); });
 
-// antes/depois arrastável
-const ad = document.getElementById('ad');
-const mover = x => { const r = ad.getBoundingClientRect(); ad.style.setProperty('--p', Math.min(100, Math.max(0, (x - r.left) / r.width * 100)) + '%'); };
-ad.addEventListener('pointerdown', e => { ad.setPointerCapture(e.pointerId); mover(e.clientX); });
-ad.addEventListener('pointermove', e => { if (ad.hasPointerCapture(e.pointerId)) mover(e.clientX); });
-// dica animada: mexe sozinho até a pessoa tocar
-let t0 = performance.now(), dica = true;
-ad.addEventListener('pointerdown', () => dica = false, { once: true });
-(function anima(t) { if (!dica) return; ad.style.setProperty('--p', (50 + 28 * Math.sin((t - t0) / 700)) + '%'); requestAnimationFrame(anima); })(t0);
-
 // depoimentos reais
 if (CONFIG.depoimentos.length) {
   const z2 = CONFIG.depoimentos.map(s => `<img src="${s}" alt="Print de cliente" loading="lazy">`).join('');
   $('zap').innerHTML = z2 + z2;
-  $('depoimentos').hidden = false;
+  $('prova').hidden = false;
 }
-if (CONFIG.mostrarDepoimentos) $('familias').hidden = false;
 if (CONFIG.prazoOferta) document.querySelectorAll('[data-prazo]').forEach(p => { p.textContent = '🏷️ Oferta de lançamento válida até ' + CONFIG.prazoOferta; p.hidden = false; });
 
 // pontinhos dos carrosséis
@@ -706,6 +689,17 @@ document.querySelectorAll('.carrossel').forEach(c => {
   }, 2600);
 });
 
+
+// carrosséis: arrastar, setas no computador e pontinhos (sem rolagem automática)
+document.querySelectorAll('.car').forEach(c => {
+  const p = c.querySelector('.pista'), pts = c.querySelector('.pts'), n = p.children.length;
+  pts.innerHTML = '<i></i>'.repeat(n);
+  const passo = () => p.children[0].getBoundingClientRect().width + 12;
+  const up = () => { const i = Math.min(n - 1, Math.round(p.scrollLeft / passo())); [...pts.children].forEach((x, k) => x.classList.toggle('on', k === i)); };
+  p.addEventListener('scroll', up, { passive: true }); up();
+  c.querySelector('.seta.e').onclick = () => p.scrollBy({ left: -passo(), behavior: 'smooth' });
+  c.querySelector('.seta.d').onclick = () => p.scrollBy({ left: passo(), behavior: 'smooth' });
+});
 
 // eventos no Clarity (para ver onde a pessoa desiste)
 const ev = (n) => { try { window.clarity && clarity('event', n); } catch (e) {} };
