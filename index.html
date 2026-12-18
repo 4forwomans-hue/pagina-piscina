@@ -289,25 +289,27 @@ footer a{color:#fff}
   .provas-car .pista>figure.span3.dir{justify-self:start}
   .provas-car .seta,.provas-car .pts,.provas-arr{display:none!important}
 }
+section:not(#planos):not(.fecho){content-visibility:auto;contain-intrinsic-size:auto 560px}
 </style>
-<!-- Meta Pixel -->
+<!-- Meta Pixel & Clarity (filas imediatas, download só após a abertura da página) -->
 <script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+!function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
 fbq('init','1194349636614040');
 fbq('track','PageView');
 fbq('track','ViewContent',{content_name:'Piscina Limpinha',content_type:'product',value:27.90,currency:'BRL'});
+window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+(function(){
+  var carregou=false;
+  function injeta(){
+    if(carregou)return; carregou=true;
+    var p=document.createElement('script');p.async=true;p.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(p);
+    var c=document.createElement('script');c.async=true;c.src='https://www.clarity.ms/tag/ztq8qwprrv';document.head.appendChild(c);
+  }
+  window.addEventListener('load',function(){setTimeout(injeta,50);},{once:true});
+  setTimeout(injeta,2500);
+})();
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1194349636614040&ev=PageView&noscript=1"/></noscript>
-<!-- End Meta Pixel -->
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "ztq8qwprrv");
-</script>
 </head>
 <body>
 
@@ -321,12 +323,12 @@ fbq('track','ViewContent',{content_name:'Piscina Limpinha',content_type:'product
   <h1>Troque o <s>"hoje não, filho, tá verde"</s> por <span class="ok">"pode entrar!"</span> as férias inteiras</h1>
   <p class="sub">30 fichas no celular com <b>a ordem certa e a dose certa</b> pra deixar a água azul de novo, <b>sem esvaziar, sem filtro e sem aspirador</b>. 2 minutos por dia.</p>
   <div class="vsl" id="vsl">
-   <video id="vslv" src="video/vsl.mp4" poster="video/vsl-capa.webp" autoplay muted loop playsinline preload="metadata"></video>
+   <video id="vslv" src="video/vsl.mp4" poster="video/vsl-capa.webp" muted loop playsinline preload="none"></video>
    <button class="som" id="som">🔊<b>Toque para ouvir</b><small>vídeo de 42 segundos</small></button>
   </div>
   <a class="btn" href="#planos">QUERO A PISCINA LIBERADA<small>a partir de R$ 27,90</small></a>
   <p class="micro"><span>🚫💧 Sem trocar a água</span><span>🛒 2 produtos de mercado</span><span>🛡️ Garantia de 7 dias</span></p>
-  <div class="fotoi"><img src="img/pad-06.webp" width="800" height="800" decoding="async" alt="Comparação ilustrativa de piscina inflável dividida ao meio: água esverdeada antes e azul cristalina meia hora depois"></div>
+  <div class="fotoi"><img src="img/pad-06.webp" width="640" height="640" loading="lazy" decoding="async" alt="Comparação ilustrativa de piscina inflável dividida ao meio: água esverdeada antes e azul cristalina meia hora depois"></div>
   <p class="cap">Imagem ilustrativa</p>
   <!-- PRAZO REAL DA OFERTA: fica escondido até você preencher CONFIG.prazoOferta no script (ex.: '31/01/2027') -->
   <p class="mini prazoreal" data-prazo hidden></p>
@@ -364,7 +366,7 @@ fbq('track','ViewContent',{content_name:'Piscina Limpinha',content_type:'product
    <div><i>🔁</i><p><b>Trocar a água só reinicia o ciclo.</b> O que resolve é o produto certo, na ordem certa e na dose certa pro tamanho da sua piscina, mais uma rotina simples.</p></div>
   </div>
   <p class="nota" style="text-align:center">Cada dia de sol sem tratamento deixa a água mais verde, e as férias passam rápido.</p>
-  <div class="fotoi"><img src="img/pad-05.webp" width="800" height="800" loading="lazy" decoding="async" alt="Copo com água verde da piscina antes e copo com água transparente depois, imagem ilustrativa"></div>
+  <div class="fotoi"><img src="img/pad-05.webp" width="640" height="640" loading="lazy" decoding="async" alt="Copo com água verde da piscina antes e copo com água transparente depois, imagem ilustrativa"></div>
   <p class="cap">O verde são algas. Com a dose certa, a água volta a ficar transparente.</p>
   <p class="ponte">É exatamente isso que as fichas te mostram, passo a passo.</p>
  </div>
@@ -401,17 +403,17 @@ fbq('track','ViewContent',{content_name:'Piscina Limpinha',content_type:'product
   <div class="car alto provas-car">
    <button class="seta e" aria-label="Anterior">‹</button>
    <div class="pista">
-    <figure><img src="img/depo-01.webp" width="560" height="1003" loading="lazy" decoding="async" alt="Conversa de WhatsApp com a cliente Carla mostrando foto de antes e depois da piscina inflável sem esvaziar e sem filtro"></figure>
-    <figure><img src="img/depo-02.webp" width="560" height="1003" loading="lazy" decoding="async" alt="Conversa de WhatsApp com a Mãe do Theo mostrando foto da piscina redonda azul após aplicar a Ficha 06"></figure>
-    <figure><img src="img/depo-03.webp" width="560" height="1003" loading="lazy" decoding="async" alt="Conversa de WhatsApp com a cliente Renata contando que a água ficou azul só com os 2 produtos de mercado e sem comprar filtro"></figure>
+    <figure><img src="img/depo-01.webp" width="480" height="860" loading="lazy" decoding="async" alt="Conversa de WhatsApp com a cliente Carla mostrando foto de antes e depois da piscina inflável sem esvaziar e sem filtro"></figure>
+    <figure><img src="img/depo-02.webp" width="480" height="860" loading="lazy" decoding="async" alt="Conversa de WhatsApp com a Mãe do Theo mostrando foto da piscina redonda azul após aplicar a Ficha 06"></figure>
+    <figure><img src="img/depo-03.webp" width="480" height="860" loading="lazy" decoding="async" alt="Conversa de WhatsApp com a cliente Renata contando que a água ficou azul só com os 2 produtos de mercado e sem comprar filtro"></figure>
     <figure><img src="img/depo-06.webp" width="600" height="600" loading="lazy" decoding="async" alt="Depoimento de Daniela F. de Sorocaba, SP: parou de esvaziar a piscina toda semana e deixou a água azul cristalina"></figure>
     <figure><img src="img/depo-07.webp" width="600" height="600" loading="lazy" decoding="async" alt="Depoimento de Rodrigo P. de Goiânia, GO: aprendeu a ordem e a dose certa para piscina de 3 mil litros em 2 minutos por dia"></figure>
     <figure><img src="img/depo-08.webp" width="600" height="600" loading="lazy" decoding="async" alt="Depoimento de Aline C. de Londrina, PR: tranquilidade de saber quanto tempo esperar antes de liberar a piscina para as crianças"></figure>
     <figure><img src="img/depo-09.webp" width="600" height="600" loading="lazy" decoding="async" alt="Depoimento de Simone R. de Recife, PE: reduziu a conta de água ao parar de trocar a água da piscina"></figure>
     <figure><img src="img/depo-10.webp" width="600" height="600" loading="lazy" decoding="async" alt="Depoimento de Dona Lúcia de Campo Grande, MS: conseguiu limpar a piscina dos netos sozinha seguindo as fichas no celular"></figure>
-    <figure><img src="img/depo-11.webp" width="760" height="760" loading="lazy" decoding="async" alt="Avaliações 5 estrelas de Cláudia M., Roberto S. e Patrícia G. sobre recuperar a piscina verde sem esvaziar"></figure>
-    <figure class="span3 esq"><img src="img/depo-04.webp" width="560" height="1003" loading="lazy" decoding="async" alt="Conversa de WhatsApp com o cliente Paulo contando que seguiu a ficha da água verde-clara e a esposa achou que ele tinha trocado a água"></figure>
-    <figure class="span3 dir"><img src="img/depo-05.webp" width="560" height="1003" loading="lazy" decoding="async" alt="Conversa de WhatsApp com a cliente Jéssica mostrando foto das crianças brincando na piscina limpa após seguir o tempo da Ficha 18"></figure>
+    <figure><img src="img/depo-11.webp" width="640" height="640" loading="lazy" decoding="async" alt="Avaliações 5 estrelas de Cláudia M., Roberto S. e Patrícia G. sobre recuperar a piscina verde sem esvaziar"></figure>
+    <figure class="span3 esq"><img src="img/depo-04.webp" width="480" height="860" loading="lazy" decoding="async" alt="Conversa de WhatsApp com o cliente Paulo contando que seguiu a ficha da água verde-clara e a esposa achou que ele tinha trocado a água"></figure>
+    <figure class="span3 dir"><img src="img/depo-05.webp" width="480" height="860" loading="lazy" decoding="async" alt="Conversa de WhatsApp com a cliente Jéssica mostrando foto das crianças brincando na piscina limpa após seguir o tempo da Ficha 18"></figure>
    </div>
    <button class="seta d" aria-label="Próxima">›</button>
    <div class="pts"></div>
@@ -423,7 +425,7 @@ fbq('track','ViewContent',{content_name:'Piscina Limpinha',content_type:'product
 <section>
  <div class="wrap aparece">
   <h2>A água verde vira azul. <em>Sem esvaziar.</em></h2>
-  <p class="arr">Arraste para o lado 👉</p><div class="car"><button class="seta e" aria-label="Anterior">‹</button><div class="pista"><figure><img src="img/pad-02.webp" width="800" height="800" loading="lazy" decoding="async" alt="Piscina estruturada retangular com água verde antes e azul depois, imagem ilustrativa"></figure><figure><img src="img/pad-03.webp" width="800" height="800" loading="lazy" decoding="async" alt="Piscininha infantil com água turva antes e limpa com brinquedos depois, imagem ilustrativa"></figure><figure><img src="img/pad-04.webp" width="800" height="800" loading="lazy" decoding="async" alt="Piscina inflável vista de cima com manchas verdes antes e azul limpa depois, imagem ilustrativa"></figure></div><button class="seta d" aria-label="Próxima">›</button><div class="pts"></div></div>
+  <p class="arr">Arraste para o lado 👉</p><div class="car"><button class="seta e" aria-label="Anterior">‹</button><div class="pista"><figure><img src="img/pad-02.webp" width="640" height="640" loading="lazy" decoding="async" alt="Piscina estruturada retangular com água verde antes e azul depois, imagem ilustrativa"></figure><figure><img src="img/pad-03.webp" width="640" height="640" loading="lazy" decoding="async" alt="Piscininha infantil com água turva antes e limpa com brinquedos depois, imagem ilustrativa"></figure><figure><img src="img/pad-04.webp" width="640" height="640" loading="lazy" decoding="async" alt="Piscina inflável vista de cima com manchas verdes antes e azul limpa depois, imagem ilustrativa"></figure></div><button class="seta d" aria-label="Próxima">›</button><div class="pts"></div></div>
   <p class="cap">Imagens ilustrativas. O tempo varia conforme o estado da água.</p>
   <a class="btn" href="#planos" style="margin-top:16px">QUERO A PISCINA LIBERADA<small>a partir de R$ 27,90</small></a>
  </div>
@@ -433,7 +435,7 @@ fbq('track','ViewContent',{content_name:'Piscina Limpinha',content_type:'product
 <section class="azulbg">
  <div class="wrap aparece">
   <h2>O que você vai <em>precisar</em></h2>
-  <div class="foto" style="margin-top:14px"><img src="img/kit.webp" alt="Vassoura, mangueira, balde e copo medidor" loading="lazy" decoding="async"></div>
+  <div class="foto" style="margin-top:14px"><img src="img/kit.webp" width="600" height="600" alt="Vassoura, mangueira, balde e copo medidor" loading="lazy" decoding="async"></div>
   <p class="subt">🛒 Você vai comprar</p>
   <div class="prod">
    <div>🧪 Cloro para piscina<span>1 kg</span></div>
@@ -463,7 +465,7 @@ fbq('track','ViewContent',{content_name:'Piscina Limpinha',content_type:'product
  <div class="wrap aparece">
   <span class="kick">PÁGINAS DE VERDADE</span>
   <h2>Veja as fichas e os bônus <em>por dentro</em></h2>
-  <p class="arr">Arraste para o lado 👉</p><div class="car alto"><button class="seta e" aria-label="Anterior">‹</button><div class="pista"><figure><span class="etq">FICHA</span><img src="img/e-p05.webp" width="460" height="575" loading="lazy" decoding="async" alt="Ficha 05: olhe a água e descubra o problema"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-br01.webp" width="460" height="575" loading="lazy" decoding="async" alt="Bônus 20 Brincadeiras de Água: brincadeiras dentro da piscininha"></figure><figure><span class="etq">FICHA</span><img src="img/e-p06.webp" width="460" height="575" loading="lazy" decoding="async" alt="Ficha 06: ficou verde? Não esvazie, passo a passo"></figure><figure><span class="etq">FICHA</span><img src="img/e-p07.webp" width="460" height="575" loading="lazy" decoding="async" alt="Ficha 07: água verde-escura, parecendo pântano"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-4-01.webp" width="460" height="575" loading="lazy" decoding="async" alt="Bônus Tabela de Litragem: quantos litros tem a sua piscina"></figure><figure><span class="etq">FICHA</span><img src="img/e-p08.webp" width="460" height="575" loading="lazy" decoding="async" alt="Ficha 08: água turva, sem enxergar o fundo"></figure><figure><span class="etq">FICHA</span><img src="img/e-p10.webp" width="460" height="575" loading="lazy" decoding="async" alt="Ficha 10: o aspirador caseiro de mangueira"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-5-01.webp" width="460" height="575" loading="lazy" decoding="async" alt="Bônus Calendário das Férias: a rotina da piscina na semana"></figure><figure><span class="etq">FICHA</span><img src="img/e-p17.webp" width="460" height="575" loading="lazy" decoding="async" alt="Ficha 17: a rotina de 2 minutos por dia"></figure><figure><span class="etq">FICHA</span><img src="img/e-p18.webp" width="460" height="575" loading="lazy" decoding="async" alt="Ficha 18: quando liberar o banho"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-3-01.webp" width="460" height="575" loading="lazy" decoding="async" alt="Bônus Plaquinhas da Piscina: regras para imprimir"></figure><figure><span class="etq">FICHA</span><img src="img/e-p26.webp" width="460" height="575" loading="lazy" decoding="async" alt="Ficha 26: as regras de ouro com crianças"></figure></div><button class="seta d" aria-label="Próxima">›</button><div class="pts"></div></div>
+  <p class="arr">Arraste para o lado 👉</p><div class="car alto"><button class="seta e" aria-label="Anterior">‹</button><div class="pista"><figure><span class="etq">FICHA</span><img src="img/e-p05.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 05: olhe a água e descubra o problema"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-br01.webp" width="420" height="525" loading="lazy" decoding="async" alt="Bônus 20 Brincadeiras de Água: brincadeiras dentro da piscininha"></figure><figure><span class="etq">FICHA</span><img src="img/e-p06.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 06: ficou verde? Não esvazie, passo a passo"></figure><figure><span class="etq">FICHA</span><img src="img/e-p07.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 07: água verde-escura, parecendo pântano"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-4-01.webp" width="420" height="525" loading="lazy" decoding="async" alt="Bônus Tabela de Litragem: quantos litros tem a sua piscina"></figure><figure><span class="etq">FICHA</span><img src="img/e-p08.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 08: água turva, sem enxergar o fundo"></figure><figure><span class="etq">FICHA</span><img src="img/e-p10.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 10: o aspirador caseiro de mangueira"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-5-01.webp" width="420" height="525" loading="lazy" decoding="async" alt="Bônus Calendário das Férias: a rotina da piscina na semana"></figure><figure><span class="etq">FICHA</span><img src="img/e-p17.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 17: a rotina de 2 minutos por dia"></figure><figure><span class="etq">FICHA</span><img src="img/e-p18.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 18: quando liberar o banho"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-3-01.webp" width="420" height="525" loading="lazy" decoding="async" alt="Bônus Plaquinhas da Piscina: regras para imprimir"></figure><figure><span class="etq">FICHA</span><img src="img/e-p26.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 26: as regras de ouro com crianças"></figure></div><button class="seta d" aria-label="Próxima">›</button><div class="pts"></div></div>
  </div>
 </section>
 
@@ -538,7 +540,7 @@ fbq('track','ViewContent',{content_name:'Piscina Limpinha',content_type:'product
    <div class="plano top">
     <div class="selo">⭐ MAIS ESCOLHIDO</div>
     <h3>Completo</h3>
-    <img class="capa" src="img/capa.webp" alt="Capa das fichas da Piscina Limpinha" loading="lazy" decoding="async">
+    <img class="capa" src="img/capa.webp" width="460" height="575" alt="Capa das fichas da Piscina Limpinha" loading="lazy" decoding="async">
     <ul>
      <li>✔ 30 fichas do Método Água Azul em 4 Pontos</li>
      <li>✔ 🎁 Montar, Consertar e Guardar <em>R$ 9,90</em></li>
@@ -624,7 +626,7 @@ fbq('track','ViewContent',{content_name:'Piscina Limpinha',content_type:'product
   <button class="fecha" data-fecha aria-label="Fechar">✕</button>
   <span class="pill">⚠️ ESPERA! OFERTA SÓ NESTA TELA</span>
   <h3>Leve o <em>Completo</em> por só <b>+R$ 5</b></h3>
-  <img src="img/capa.webp" alt="Capa das fichas da Piscina Limpinha" class="mcapa" decoding="async" fetchpriority="low">
+  <img src="img/capa.webp" width="460" height="575" alt="Capa das fichas da Piscina Limpinha" class="mcapa" decoding="async" fetchpriority="low">
   <p>As 30 fichas <b>e os 5 bônus</b>: 20 Brincadeiras de Água, Calendário das Férias, Plaquinhas, Montar e Consertar e Tabela de Litragem.</p>
   <div class="mpreco"><s>R$ 37,90</s><b>R$ 32,90</b></div>
   <a class="btn" href="#" data-checkout="upgrade">SIM, QUERO O COMPLETO POR R$ 32,90</a>
@@ -638,7 +640,7 @@ fbq('track','ViewContent',{content_name:'Piscina Limpinha',content_type:'product
   <button class="fecha" data-fecha aria-label="Fechar">✕</button>
   <span class="pill" style="background:var(--coral);color:#fff">🎁 ANTES DE VOCÊ IR</span>
   <h3>O <em>Completo</em> por R$ 19,90</h3>
-  <img src="img/capa.webp" alt="Capa das fichas da Piscina Limpinha" class="mcapa" decoding="async" fetchpriority="low">
+  <img src="img/capa.webp" width="460" height="575" alt="Capa das fichas da Piscina Limpinha" class="mcapa" decoding="async" fetchpriority="low">
   <p>As 30 fichas <b>e os 5 bônus</b>, com desconto só nesta tela.</p>
   <div class="mpreco"><s>R$ 37,90</s><b>R$ 19,90</b></div>
   <a class="btn" href="#" data-checkout="saida">SIM, QUERO O COMPLETO POR R$ 19,90</a>
@@ -686,41 +688,17 @@ function tic() {
 }
 tic(); setInterval(tic, 1000);
 
-// VSL: começa mudo, toque liga o som do início
+// VSL: não compete com a abertura da página; inicia mudo logo após carregar, toque liga o som do início
 const vsl = $('vsl'), vv = $('vslv');
-$('som').onclick = () => { ev('vsl_ligou_som'); vv.muted = false; vv.loop = false; vv.currentTime = 0; vv.play(); vsl.classList.add('tocando'); };
-vv.addEventListener('click', () => { if (!vv.muted) vv.paused ? vv.play() : vv.pause(); });
+const iniciaVsl = () => { if (vv.paused && vv.muted) vv.play().catch(() => {}); };
+if (document.readyState === 'complete') setTimeout(iniciaVsl, 100);
+else window.addEventListener('load', () => setTimeout(iniciaVsl, 100), { once: true });
+$('som').onclick = () => { ev('vsl_ligou_som'); vv.muted = false; vv.loop = false; vv.currentTime = 0; vv.play().catch(() => {}); vsl.classList.add('tocando'); };
+vv.addEventListener('click', () => { if (!vv.muted) vv.paused ? vv.play().catch(() => {}) : vv.pause(); });
 
 if (CONFIG.prazoOferta) document.querySelectorAll('[data-prazo]').forEach(p => { p.textContent = '🏷️ Oferta de lançamento válida até ' + CONFIG.prazoOferta; p.hidden = false; });
 
-// pontinhos dos carrosséis
-document.querySelectorAll('.carrossel').forEach(c => {
-  const d = document.getElementById(c.dataset.dots); if (!d) return;
-  const up = () => { const n = c.children.length; if (d.children.length !== n) d.innerHTML = '<i></i>'.repeat(n);
-    const i = Math.round(c.scrollLeft / ((c.children[0] || {}).offsetWidth + 14 || 1)); [...d.children].forEach((x, k) => x.classList.toggle('on', k === i)); };
-  c.addEventListener('scroll', up, { passive: true }); up();
-});
-
-// carrosséis automáticos: param enquanto o dedo está em cima e voltam a andar quando solta
-document.querySelectorAll('.vitrine').forEach(v => {
-  const para = () => v.classList.add('parado'), volta = () => v.classList.remove('parado');
-  v.addEventListener('pointerdown', para); v.addEventListener('touchstart', para, { passive: true });
-  ['pointerup', 'pointercancel', 'pointerleave', 'touchend', 'touchcancel'].forEach(ev => v.addEventListener(ev, volta, { passive: true }));
-});
-document.querySelectorAll('.carrossel').forEach(c => {
-  let tocando = false, ultimo = 0;
-  const para = () => { tocando = true; }, volta = () => { tocando = false; ultimo = Date.now(); };
-  c.addEventListener('touchstart', para, { passive: true }); c.addEventListener('pointerdown', para);
-  ['touchend', 'touchcancel', 'pointerup', 'pointercancel'].forEach(ev => c.addEventListener(ev, volta, { passive: true }));
-  setInterval(() => {
-    if (tocando || Date.now() - ultimo < 1500 || !c.children.length) return;
-    const passo = c.children[0].offsetWidth + 14, fim = c.scrollWidth - c.clientWidth - 5;
-    c.scrollTo({ left: c.scrollLeft >= fim ? 0 : c.scrollLeft + passo, behavior: 'smooth' });
-  }, 2600);
-});
-
-
-// carrosséis: passam automaticamente a cada 1,2 s sempre para a esquerda, com arraste, setas e pontinhos
+// carrosséis: passam automaticamente a cada 2,8 s sempre para a esquerda, com arraste, setas e pontinhos
 document.querySelectorAll('.car').forEach(c => {
   const p = c.querySelector('.pista'), pts = c.querySelector('.pts');
   const orig = [...p.children], n = orig.length;
