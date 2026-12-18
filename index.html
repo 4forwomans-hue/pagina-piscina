@@ -552,7 +552,7 @@ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]
     </ul>
     <div class="preco"><s>separado: R$ 77,40</s><b><sup>R$</sup>37,90</b><small>pagamento único · acesso pra sempre</small></div>
     <p class="dif">Por só R$ 10 a mais você leva os 5 bônus</p>
-    <a class="btn" href="#" data-checkout="completo">QUERO O COMPLETO · R$ 37,90<small>recebe na hora</small></a>
+    <a class="btn" href="https://pay.cakto.com.br/k4j7tm5" data-checkout="completo">QUERO O COMPLETO · R$ 37,90<small>recebe na hora</small></a>
     <p class="risco">🛡️ Risco zero: 7 dias de garantia</p>
     <div class="seguro"><span>🔒 Compra segura</span><span>💳 Pix ou cartão</span><span>🛡️ 7 dias</span></div>
    </div>
@@ -629,8 +629,8 @@ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]
   <img src="img/capa.webp" width="720" height="900" alt="Capa das fichas da Piscina Limpinha" class="mcapa" decoding="async" fetchpriority="low">
   <p>As 30 fichas <b>e os 5 bônus</b>: 20 Brincadeiras de Água, Calendário das Férias, Plaquinhas, Montar e Consertar e Tabela de Litragem.</p>
   <div class="mpreco"><s>R$ 37,90</s><b>R$ 32,90</b></div>
-  <a class="btn" href="#" data-checkout="upgrade">SIM, QUERO O COMPLETO POR R$ 32,90</a>
-  <a class="nao" href="#" data-checkout="basico">Não, quero só o básico por R$ 27,90</a>
+  <a class="btn" href="https://pay.cakto.com.br/ycvbf2t" data-checkout="upgrade">SIM, QUERO O COMPLETO POR R$ 32,90</a>
+  <a class="nao" href="https://pay.cakto.com.br/344o6kb" data-checkout="basico">Não, quero só o básico por R$ 27,90</a>
  </div>
 </div>
 
@@ -643,7 +643,7 @@ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]
   <img src="img/capa.webp" width="720" height="900" alt="Capa das fichas da Piscina Limpinha" class="mcapa" decoding="async" fetchpriority="low">
   <p>As 30 fichas <b>e os 5 bônus</b>, com desconto só nesta tela.</p>
   <div class="mpreco"><s>R$ 37,90</s><b>R$ 19,90</b></div>
-  <a class="btn" href="#" data-checkout="saida">SIM, QUERO O COMPLETO POR R$ 19,90</a>
+  <a class="btn" href="https://pay.cakto.com.br/32pe5xv" data-checkout="saida">SIM, QUERO O COMPLETO POR R$ 19,90</a>
   <a class="nao" href="#" data-fecha>Não, obrigado(a)</a>
  </div>
 </div>
@@ -790,7 +790,7 @@ document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('cl
   const p = PLANOS[a.dataset.checkout]; if (!p) return;
   e.preventDefault();
   try { window.fbq && fbq('track', 'InitiateCheckout', { value: p.value, currency: 'BRL', content_name: p.content_name, content_type: 'product' }); } catch (err) {}
-  const destino = a.href;
+  const destino = CONFIG.checkout[a.dataset.checkout] + location.search;
   setTimeout(() => { location.href = destino; }, 300);
 }));
 
@@ -810,14 +810,13 @@ document.querySelectorAll('.modal').forEach(m => {
 let indoPagar = false;
 document.querySelectorAll('[data-upsell]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ev('clicou_basico'); abre('mUp'); }));
 document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', () => { indoPagar = true; }));
-// 2) saída: só quando a pessoa tenta sair. Aparece uma vez; na segunda tentativa ela sai normalmente.
-// 1 vez por visitante (fica guardado no navegador)
+// 2) saída: só quando a pessoa tenta sair. Aparece uma vez por visita; na segunda tentativa ela sai normalmente.
 let saidaMostrada = false;
-try { saidaMostrada = localStorage.getItem('pisc_saida_vista') === '1'; } catch (e) {}
+try { saidaMostrada = sessionStorage.getItem('pisc_saida_vista') === '1'; } catch (e) {}
 const mostraSaida = () => {
   if (saidaMostrada || indoPagar) return false;
   document.querySelectorAll('.modal').forEach(m => m.hidden = true);
-  saidaMostrada = true; try { localStorage.setItem('pisc_saida_vista', '1'); } catch (e) {}
+  saidaMostrada = true; try { sessionStorage.setItem('pisc_saida_vista', '1'); } catch (e) {}
   abre('mSai'); return true;
 };
 // celular: 45 s parada sem tocar nem rolar também conta como intenção de sair
