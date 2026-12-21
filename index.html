@@ -212,7 +212,9 @@ footer{background:var(--tinta);color:#9bb8cc;font-size:13px;text-align:center;pa
 footer a{color:#fff}
 .fixo{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#ffffffee;backdrop-filter:blur(6px);box-shadow:0 -4px 18px #0b3d5c22;z-index:50;transform:translateY(130%);transition:transform .3s}
 .fixo.on{transform:none}
-.fixo .btn{max-width:500px;margin:0 auto;font-size:18px;padding:12px}
+.fixo .btn{max-width:500px;margin:0 auto;font-size:clamp(14px,4vw,17px);padding:12px;line-height:1.2}
+@media(min-width:769px){.fixo{display:none!important}}
+@media(max-width:768px){body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
 .aparece{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
 .aparece.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.aparece{opacity:1;transform:none}}
@@ -293,6 +295,9 @@ section:not(#planos):not(.fecho){content-visibility:auto;contain-intrinsic-size:
 </style>
 <!-- Meta Pixel & Clarity (filas imediatas, download só após a abertura da página) -->
 <script>
+window.addEventListener('error', e => { try { window.clarity && clarity('set','js_erro', String((e.message||'')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')).slice(0,250)); window.clarity && clarity('event','js_erro'); } catch(_){} });
+window.addEventListener('unhandledrejection', e => { try { window.clarity && clarity('set','js_erro', String(e.reason && (e.reason.message||e.reason)).slice(0,250)); window.clarity && clarity('event','js_erro'); } catch(_){} });
+try {
 !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
 fbq('init','1194349636614040');
 fbq('track','PageView');
@@ -308,6 +313,7 @@ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]
   window.addEventListener('load',function(){setTimeout(injeta,50);},{once:true});
   setTimeout(injeta,2500);
 })();
+} catch(_){}
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1194349636614040&ev=PageView&noscript=1"/></noscript>
 </head>
@@ -322,8 +328,7 @@ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]
   <span class="pill">💦 MÉTODO ÁGUA AZUL EM 4 PONTOS</span>
   <h1>Troque o <s>"hoje não, filho, tá verde"</s> por <span class="ok">"pode entrar!"</span> as férias inteiras</h1>
   <p class="sub">30 fichas no celular com <b>a ordem certa e a dose certa</b> pra deixar a água azul de novo, <b>sem esvaziar, sem filtro e sem aspirador</b>. 2 minutos por dia.</p>
-  <div class="fotoi"><img src="img/pad-06.webp" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" alt="Comparação ilustrativa de piscina inflável dividida ao meio: água esverdeada antes e azul cristalina meia hora depois"></div>
-  <p class="cap">Imagem ilustrativa</p>
+  <div class="fotoi"><img src="img/pad-06.webp" width="640" height="640" loading="eager" fetchpriority="high" decoding="async" alt="Comparação de piscina inflável dividida ao meio: água esverdeada antes e azul cristalina meia hora depois"></div>
   <a class="btn" href="#prova">QUERO A PISCINA LIBERADA</a>
   <p class="micro"><span>🚫💧 Sem trocar a água</span><span>🛒 2 produtos de mercado</span><span>🛡️ Garantia de 7 dias</span></p>
   <!-- PRAZO REAL DA OFERTA: fica escondido até você preencher CONFIG.prazoOferta no script (ex.: '31/01/2027') -->
@@ -367,7 +372,7 @@ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]
    <div><i>🔁</i><p><b>Trocar a água só reinicia o ciclo.</b> O que resolve é o produto certo, na ordem certa e na dose certa pro tamanho da sua piscina, mais uma rotina simples.</p></div>
   </div>
   <p class="nota" style="text-align:center">Cada dia de sol sem tratamento deixa a água mais verde, e as férias passam rápido.</p>
-  <div class="fotoi"><img src="img/pad-05.webp" width="640" height="640" loading="lazy" decoding="async" alt="Copo com água verde da piscina antes e copo com água transparente depois, imagem ilustrativa"></div>
+  <div class="fotoi"><img src="img/pad-05.webp" width="640" height="640" loading="lazy" decoding="async" alt="Copo com água verde da piscina antes e copo com água transparente depois"></div>
   <p class="cap">O verde são algas. Com a dose certa, a água volta a ficar transparente.</p>
   <p class="ponte">É exatamente isso que as fichas te mostram, passo a passo.</p>
  </div>
@@ -426,106 +431,8 @@ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]
 <section>
  <div class="wrap aparece">
   <h2>A água verde vira azul. <em>Sem esvaziar.</em></h2>
-  <p class="arr">Arraste para o lado 👉</p><div class="car"><button class="seta e" aria-label="Anterior">‹</button><div class="pista"><figure><img src="img/pad-02.webp" width="640" height="640" loading="lazy" decoding="async" alt="Piscina estruturada retangular com água verde antes e azul depois, imagem ilustrativa"></figure><figure><img src="img/pad-03.webp" width="640" height="640" loading="lazy" decoding="async" alt="Piscininha infantil com água turva antes e limpa com brinquedos depois, imagem ilustrativa"></figure><figure><img src="img/pad-04.webp" width="640" height="640" loading="lazy" decoding="async" alt="Piscina inflável vista de cima com manchas verdes antes e azul limpa depois, imagem ilustrativa"></figure></div><button class="seta d" aria-label="Próxima">›</button><div class="pts"></div></div>
-  <p class="cap">Imagens ilustrativas. O tempo varia conforme o estado da água.</p>
-  <a class="btn" href="#planos" style="margin-top:16px">QUERO A PISCINA LIBERADA<small>a partir de R$ 27,90</small></a>
- </div>
-</section>
-
-<!-- 8. KIT E CUSTO -->
-<section class="azulbg">
- <div class="wrap aparece">
-  <h2>O que você vai <em>precisar</em></h2>
-  <div class="foto" style="margin-top:14px"><img src="img/kit.webp" width="600" height="600" alt="Vassoura, mangueira, balde e copo medidor" loading="lazy" decoding="async"></div>
-  <p class="subt">🛒 Você vai comprar</p>
-  <div class="prod">
-   <div>🧪 Cloro para piscina<span>1 kg</span></div>
-   <div>💧 Clarificante<span>1 litro</span></div>
-   <div class="tot">Gasto estimado com produtos<span>≈ R$ 50 a R$ 80</span></div>
-  </div>
-  <p class="subt">🏠 Você já tem em casa</p>
-  <div class="kit"><div>🟢 mangueira</div><div>🪣 balde</div><div>🧹 vassoura de pelo macio</div><div>🥄 copo medidor</div></div>
-  <p class="nota">Encontra em mercado, loja de piscina ou casa de construção. Estimativa com preços de lojas on-line em dez/2026; numa piscininha, a dose é pequena e o pacote rende bastante. Pra comparar: cada vez que você esvazia, vão embora todos os litros da piscina, e uma de 2.000 L desperdiça 2.000 litros de água por troca.</p>
- </div>
-</section>
-
-<!-- 9. COMO FUNCIONA -->
-<section>
- <div class="wrap aparece">
-  <h2>Da compra à água <em>azul</em></h2>
-  <div class="passos">
-   <div><span>1</span><p><b>Abra no celular</b><br>O link chega no seu e-mail logo depois da compra.</p></div>
-   <div><span>2</span><p><b>Ache a sua situação</b><br>Verde, turva, sujeira no fundo, choveu… cada uma tem a sua ficha.</p></div>
-   <div><span>3</span><p><b>Siga o passo a passo</b><br>Com foto, na ordem certa e com a dose pela litragem da sua piscina.</p></div>
-  </div>
- </div>
-</section>
-
-<!-- 10. FICHAS E BÔNUS POR DENTRO (um carrossel só, ordem misturada de propósito) -->
-<section class="azulbg">
- <div class="wrap aparece">
-  <span class="kick">PÁGINAS DE VERDADE</span>
-  <h2>Veja as fichas e os bônus <em>por dentro</em></h2>
-  <p class="arr">Arraste para o lado 👉</p><div class="car alto"><button class="seta e" aria-label="Anterior">‹</button><div class="pista"><figure><span class="etq">FICHA</span><img src="img/e-p05.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 05: olhe a água e descubra o problema"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-br01.webp" width="420" height="525" loading="lazy" decoding="async" alt="Bônus 20 Brincadeiras de Água: brincadeiras dentro da piscininha"></figure><figure><span class="etq">FICHA</span><img src="img/e-p06.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 06: ficou verde? Não esvazie, passo a passo"></figure><figure><span class="etq">FICHA</span><img src="img/e-p07.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 07: água verde-escura, parecendo pântano"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-4-01.webp" width="420" height="525" loading="lazy" decoding="async" alt="Bônus Tabela de Litragem: quantos litros tem a sua piscina"></figure><figure><span class="etq">FICHA</span><img src="img/e-p08.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 08: água turva, sem enxergar o fundo"></figure><figure><span class="etq">FICHA</span><img src="img/e-p10.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 10: o aspirador caseiro de mangueira"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-5-01.webp" width="420" height="525" loading="lazy" decoding="async" alt="Bônus Calendário das Férias: a rotina da piscina na semana"></figure><figure><span class="etq">FICHA</span><img src="img/e-p17.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 17: a rotina de 2 minutos por dia"></figure><figure><span class="etq">FICHA</span><img src="img/e-p18.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 18: quando liberar o banho"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-3-01.webp" width="420" height="525" loading="lazy" decoding="async" alt="Bônus Plaquinhas da Piscina: regras para imprimir"></figure><figure><span class="etq">FICHA</span><img src="img/e-p26.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 26: as regras de ouro com crianças"></figure></div><button class="seta d" aria-label="Próxima">›</button><div class="pts"></div></div>
- </div>
-</section>
-
-<!-- 11. CONTEÚDO + BÔNUS -->
-<section>
- <div class="wrap aparece">
-  <h2>O que tem nas <em>30 fichas</em></h2>
-  <div class="partes">
-   <div><b>📏 Comece por aqui</b><small>litros da sua piscina, o kit, onde montar, o primeiro dia e o diagnóstico da água</small></div>
-   <div style="border-color:#5aa02c"><b>🟢 Resgate da água</b><small>verde, pântano, turva, sujeira no fundo, aspirador caseiro, redemoinho, chuva forte, cheiro de cloro, limo e mancha no vinil</small></div>
-   <div style="border-color:var(--laranja)"><b>⏱️ Rotina de 2 minutos</b><small>o que fazer todo dia, cobrir à noite, completar a água, visita no fim de semana e quando liberar o banho</small></div>
-   <div style="border-color:var(--coral)"><b>🛟 Segurança com as crianças</b><small>regras de ouro, onde guardar os produtos, mosquito e quando vale a pena trocar a água</small></div>
-  </div>
-  <span class="kick" style="margin-top:26px;display:block">SÓ NO PLANO COMPLETO</span>
-  <h2>E ainda leva <em>5 bônus</em></h2>
-  <p class="lead">20 Brincadeiras de Água · Calendário das Férias · Plaquinhas da Piscina · Montar, Consertar e Guardar · Tabela de Litragem</p>
-  <details class="lista30"><summary>📋 O que tem em cada ficha (as 30) ▾</summary><h4>📏 Comece por aqui</h4><ol start="1"><li>Quantos litros tem a sua piscininha?</li><li>O kit da piscina limpinha</li><li>Onde montar a piscininha</li><li>Encheu agora? Faça isso primeiro</li><li>Olhe a água e descubra o problema</li></ol><h4>🟢 Resgate da água</h4><ol start="6"><li>Ficou verde? Não esvazie!</li><li>Verde escura, parecendo pântano</li><li>Água turva, sem enxergar o fundo</li><li>Sujeira juntou no fundo?</li><li>O aspirador caseiro de mangueira</li><li>O redemoinho da bacia</li><li>Folhas e bichinhos boiando</li><li>Choveu forte? Faça isso</li><li>Cheiro forte de cloro ou olho ardendo</li><li>Parede escorregadia (limo)</li><li>Mancha branca no vinil</li></ol><h4>⏱️ Rotina de 2 minutos</h4><ol start="17"><li>A rotina de 2 minutos por dia</li><li>Quando liberar o banho</li><li>Cobrir à noite muda tudo</li><li>Dia de vento: prenda a lona</li><li>Fita de teste: como ler</li><li>A semana da piscina limpinha</li><li>A água baixou? Complete certo</li><li>Pés limpos, água limpa</li><li>Vai ter visita no fim de semana?</li></ol><h4>🛟 Segurança com as crianças</h4><ol start="26"><li>As regras de ouro com crianças</li><li>Produto de piscina longe das crianças</li><li>Quando vale a pena trocar a água</li><li>Piscina parada vira criadouro</li><li>Espuma ou gordura na água</li></ol></details>
- </div>
-</section>
-
-<!-- 12. O DEPOIS -->
-<section class="azulbg">
- <div class="wrap aparece">
-  <h2>Imagina o resto das férias <em>assim</em>:</h2>
-  <div class="depois">
-   <div>💙 A água azul, do primeiro ao último dia das férias</div>
-   <div>🙌 Você dizendo "pode entrar!" sem pensar duas vezes</div>
-   <div>🚿 Nada de mangueira por horas nem conta de água alta</div>
-   <div>🏖️ A piscina virando o lugar preferido das crianças, e não uma dor de cabeça</div>
-  </div>
-  <a class="btn" href="#planos" style="margin-top:18px">QUERO A PISCINA LIBERADA<small>a partir de R$ 27,90</small></a>
- </div>
-</section>
-
-<!-- 13. SEGURANÇA DAS CRIANÇAS -->
-<section>
- <div class="wrap aparece">
-  <h2>E as crianças? <em>Segurança em primeiro lugar</em></h2>
-  <div class="seg">
-   <div>🛡️ As fichas indicam quanto tempo esperar depois de cada produto antes de liberar a água</div>
-   <div>🛡️ Crianças fora da piscina durante o tratamento</div>
-   <div>🛡️ Produtos guardados longe do alcance das crianças</div>
-   <div>🛡️ Siga sempre o rótulo do fabricante: as fichas não substituem as instruções dele</div>
-   <div>🛡️ Um adulto supervisionando o tempo todo, dentro e perto da água</div>
-  </div>
- </div>
-</section>
-
-<!-- 14. PRA QUEM É / NÃO É -->
-<section class="azulbg">
- <div class="wrap aparece">
-  <h2>É <em>pra você</em> que…</h2>
-  <ul class="pra">
-   <li>tem piscina inflável, de plástico ou montável de até cerca de 4.400 litros (a tabela vai até aí, e a conta da Ficha 01 serve pra qualquer tamanho)</li>
-   <li>está cansado(a) de esvaziar e encher</li>
-   <li>quer liberar a piscina pras crianças com segurança</li>
-   <li>não quer gastar com filtro nem com aspirador</li>
-  </ul>
-  <div class="naoe"><b>🚫 Não é pra você se…</b>tem piscina de alvenaria ou de fibra com casa de máquinas, ou quer terceirizar a limpeza.</div>
+  <p class="arr">Arraste para o lado 👉</p><div class="car"><button class="seta e" aria-label="Anterior">‹</button><div class="pista"><figure><img src="img/pad-02.webp" width="640" height="640" loading="lazy" decoding="async" alt="Piscina estruturada retangular com água verde antes e azul depois"></figure><figure><img src="img/pad-03.webp" width="640" height="640" loading="lazy" decoding="async" alt="Piscininha infantil com água turva antes e limpa com brinquedos depois"></figure><figure><img src="img/pad-04.webp" width="640" height="640" loading="lazy" decoding="async" alt="Piscina inflável vista de cima com manchas verdes antes e azul limpa depois"></figure></div><button class="seta d" aria-label="Próxima">›</button><div class="pts"></div></div>
+  <p class="cap">O tempo varia conforme o estado da água.</p>
  </div>
 </section>
 
@@ -587,6 +494,89 @@ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]
  </div>
 </section>
 
+<!-- 10. FICHAS E BÔNUS POR DENTRO (um carrossel só, ordem misturada de propósito) -->
+<section class="azulbg">
+ <div class="wrap aparece">
+  <span class="kick">PÁGINAS DE VERDADE</span>
+  <h2>Veja as fichas e os bônus <em>por dentro</em></h2>
+  <p class="arr">Arraste para o lado 👉</p><div class="car alto"><button class="seta e" aria-label="Anterior">‹</button><div class="pista"><figure><span class="etq">FICHA</span><img src="img/e-p05.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 05: olhe a água e descubra o problema"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-br01.webp" width="420" height="525" loading="lazy" decoding="async" alt="Bônus 20 Brincadeiras de Água: brincadeiras dentro da piscininha"></figure><figure><span class="etq">FICHA</span><img src="img/e-p06.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 06: ficou verde? Não esvazie, passo a passo"></figure><figure><span class="etq">FICHA</span><img src="img/e-p07.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 07: água verde-escura, parecendo pântano"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-4-01.webp" width="420" height="525" loading="lazy" decoding="async" alt="Bônus Tabela de Litragem: quantos litros tem a sua piscina"></figure><figure><span class="etq">FICHA</span><img src="img/e-p08.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 08: água turva, sem enxergar o fundo"></figure><figure><span class="etq">FICHA</span><img src="img/e-p10.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 10: o aspirador caseiro de mangueira"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-5-01.webp" width="420" height="525" loading="lazy" decoding="async" alt="Bônus Calendário das Férias: a rotina da piscina na semana"></figure><figure><span class="etq">FICHA</span><img src="img/e-p17.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 17: a rotina de 2 minutos por dia"></figure><figure><span class="etq">FICHA</span><img src="img/e-p18.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 18: quando liberar o banho"></figure><figure><span class="etq bo">BÔNUS</span><img src="img/e-bonus-3-01.webp" width="420" height="525" loading="lazy" decoding="async" alt="Bônus Plaquinhas da Piscina: regras para imprimir"></figure><figure><span class="etq">FICHA</span><img src="img/e-p26.webp" width="420" height="525" loading="lazy" decoding="async" alt="Ficha 26: as regras de ouro com crianças"></figure></div><button class="seta d" aria-label="Próxima">›</button><div class="pts"></div></div>
+ </div>
+</section>
+
+<!-- 11. CONTEÚDO + BÔNUS -->
+<section>
+ <div class="wrap aparece">
+  <h2>O que tem nas <em>30 fichas</em></h2>
+  <div class="partes">
+   <div><b>📏 Comece por aqui</b><small>litros da sua piscina, o kit, onde montar, o primeiro dia e o diagnóstico da água</small></div>
+   <div style="border-color:#5aa02c"><b>🟢 Resgate da água</b><small>verde, pântano, turva, sujeira no fundo, aspirador caseiro, redemoinho, chuva forte, cheiro de cloro, limo e mancha no vinil</small></div>
+   <div style="border-color:var(--laranja)"><b>⏱️ Rotina de 2 minutos</b><small>o que fazer todo dia, cobrir à noite, completar a água, visita no fim de semana e quando liberar o banho</small></div>
+   <div style="border-color:var(--coral)"><b>🛟 Segurança com as crianças</b><small>regras de ouro, onde guardar os produtos, mosquito e quando vale a pena trocar a água</small></div>
+  </div>
+  <span class="kick" style="margin-top:26px;display:block">SÓ NO PLANO COMPLETO</span>
+  <h2>E ainda leva <em>5 bônus</em></h2>
+  <p class="lead">20 Brincadeiras de Água · Calendário das Férias · Plaquinhas da Piscina · Montar, Consertar e Guardar · Tabela de Litragem</p>
+  <details class="lista30"><summary>📋 O que tem em cada ficha (as 30) ▾</summary><h4>📏 Comece por aqui</h4><ol start="1"><li>Quantos litros tem a sua piscininha?</li><li>O kit da piscina limpinha</li><li>Onde montar a piscininha</li><li>Encheu agora? Faça isso primeiro</li><li>Olhe a água e descubra o problema</li></ol><h4>🟢 Resgate da água</h4><ol start="6"><li>Ficou verde? Não esvazie!</li><li>Verde escura, parecendo pântano</li><li>Água turva, sem enxergar o fundo</li><li>Sujeira juntou no fundo?</li><li>O aspirador caseiro de mangueira</li><li>O redemoinho da bacia</li><li>Folhas e bichinhos boiando</li><li>Choveu forte? Faça isso</li><li>Cheiro forte de cloro ou olho ardendo</li><li>Parede escorregadia (limo)</li><li>Mancha branca no vinil</li></ol><h4>⏱️ Rotina de 2 minutos</h4><ol start="17"><li>A rotina de 2 minutos por dia</li><li>Quando liberar o banho</li><li>Cobrir à noite muda tudo</li><li>Dia de vento: prenda a lona</li><li>Fita de teste: como ler</li><li>A semana da piscina limpinha</li><li>A água baixou? Complete certo</li><li>Pés limpos, água limpa</li><li>Vai ter visita no fim de semana?</li></ol><h4>🛟 Segurança com as crianças</h4><ol start="26"><li>As regras de ouro com crianças</li><li>Produto de piscina longe das crianças</li><li>Quando vale a pena trocar a água</li><li>Piscina parada vira criadouro</li><li>Espuma ou gordura na água</li></ol></details>
+ </div>
+</section>
+
+<!-- 8. KIT E CUSTO -->
+<section class="azulbg">
+ <div class="wrap aparece">
+  <h2>O que você vai <em>precisar</em></h2>
+  <div class="foto" style="margin-top:14px"><img src="img/kit.webp" width="600" height="600" alt="Vassoura, mangueira, balde e copo medidor" loading="lazy" decoding="async"></div>
+  <p class="subt">🛒 Você vai comprar</p>
+  <div class="prod">
+   <div>🧪 Cloro para piscina<span>1 kg</span></div>
+   <div>💧 Clarificante<span>1 litro</span></div>
+   <div class="tot">Gasto estimado com produtos<span>≈ R$ 50 a R$ 80</span></div>
+  </div>
+  <p class="subt">🏠 Você já tem em casa</p>
+  <div class="kit"><div>🟢 mangueira</div><div>🪣 balde</div><div>🧹 vassoura de pelo macio</div><div>🥄 copo medidor</div></div>
+  <p class="nota">Encontra em mercado, loja de piscina ou casa de construção. Estimativa com preços de lojas on-line em dez/2026; numa piscininha, a dose é pequena e o pacote rende bastante. Pra comparar: cada vez que você esvazia, vão embora todos os litros da piscina, e uma de 2.000 L desperdiça 2.000 litros de água por troca.</p>
+ </div>
+</section>
+
+<!-- 9. COMO FUNCIONA -->
+<section>
+ <div class="wrap aparece">
+  <h2>Da compra à água <em>azul</em></h2>
+  <div class="passos">
+   <div><span>1</span><p><b>Abra no celular</b><br>O link chega no seu e-mail logo depois da compra.</p></div>
+   <div><span>2</span><p><b>Ache a sua situação</b><br>Verde, turva, sujeira no fundo, choveu… cada uma tem a sua ficha.</p></div>
+   <div><span>3</span><p><b>Siga o passo a passo</b><br>Com foto, na ordem certa e com a dose pela litragem da sua piscina.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 13. SEGURANÇA DAS CRIANÇAS -->
+<section>
+ <div class="wrap aparece">
+  <h2>E as crianças? <em>Segurança em primeiro lugar</em></h2>
+  <div class="seg">
+   <div>🛡️ As fichas indicam quanto tempo esperar depois de cada produto antes de liberar a água</div>
+   <div>🛡️ Crianças fora da piscina durante o tratamento</div>
+   <div>🛡️ Produtos guardados longe do alcance das crianças</div>
+   <div>🛡️ Siga sempre o rótulo do fabricante: as fichas não substituem as instruções dele</div>
+   <div>🛡️ Um adulto supervisionando o tempo todo, dentro e perto da água</div>
+  </div>
+ </div>
+</section>
+
+<!-- 14. PRA QUEM É / NÃO É -->
+<section class="azulbg">
+ <div class="wrap aparece">
+  <h2>É <em>pra você</em> que…</h2>
+  <ul class="pra">
+   <li>tem piscina inflável, de plástico ou montável de até cerca de 4.400 litros (a tabela vai até aí, e a conta da Ficha 01 serve pra qualquer tamanho)</li>
+   <li>está cansado(a) de esvaziar e encher</li>
+   <li>quer liberar a piscina pras crianças com segurança</li>
+   <li>não quer gastar com filtro nem com aspirador</li>
+  </ul>
+  <div class="naoe"><b>🚫 Não é pra você se…</b>tem piscina de alvenaria ou de fibra com casa de máquinas, ou quer terceirizar a limpeza.</div>
+ </div>
+</section>
+
 <!-- 17. FAQ -->
 <section>
  <div class="wrap">
@@ -617,7 +607,7 @@ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]
 
 <footer>
  <p>Piscina Limpinha · Método Água Azul em 4 Pontos · Produto digital (PDF)</p>
- <p style="margin-top:8px">As fichas não substituem as instruções do fabricante. Siga sempre o rótulo dos produtos, mantenha as crianças fora da água durante o tratamento, guarde os produtos longe do alcance delas e mantenha sempre a supervisão de um adulto. Imagens ilustrativas.</p>
+ <p style="margin-top:8px">As fichas não substituem as instruções do fabricante. Siga sempre o rótulo dos produtos, mantenha as crianças fora da água durante o tratamento, guarde os produtos longe do alcance delas e mantenha sempre a supervisão de um adulto.</p>
  <p style="margin-top:8px">Suporte: <a href="https://wa.me/5511994224290" data-suporte>WhatsApp</a></p>
 </footer>
 
@@ -649,10 +639,11 @@ window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]
  </div>
 </div>
 
-<div class="fixo" id="fixo"><a class="btn" href="#planos">QUERO A PISCINA LIBERADA 💦</a></div>
+<div class="fixo" id="fixo"><a class="btn" href="#planos">QUERO A PISCINA LIBERADA · a partir de R$ 27,90</a></div>
 
 <script>
 const $ = id => document.getElementById(id);
+const ev = (n) => { try { window.clarity && clarity('event', n); } catch (e) {} };
 /* ================== CONFIGURE AQUI ================== */
 const CONFIG = {
   checkout: {                         // links da Cakto
@@ -668,183 +659,226 @@ const CONFIG = {
 /* ==================================================== */
 
 // checkout levando os parâmetros do anúncio (utm)
-document.querySelectorAll('[data-checkout]').forEach(a => { a.href = CONFIG.checkout[a.dataset.checkout] + location.search; });
-document.querySelectorAll('[data-suporte]').forEach(a => a.href = CONFIG.suporte);
+try {
+  document.querySelectorAll('[data-checkout]').forEach(a => { a.href = CONFIG.checkout[a.dataset.checkout] + location.search; });
+  document.querySelectorAll('[data-suporte]').forEach(a => a.href = CONFIG.suporte);
+} catch (e) {}
 
 // cronômetro do topo (29 min a partir da 1ª visita; recarregar não zera; ao zerar fica "válida somente hoje")
-let inicio = Date.now();
-try { inicio = +localStorage.getItem('pisc_inicio29') || Date.now(); localStorage.setItem('pisc_inicio29', inicio); } catch (e) {}
-const fimT = inicio + CONFIG.minutos * 60000, z = n => String(n).padStart(2, '0');
-let expirou = false;
-function hoje() {
-  if (expirou) return; expirou = true;
-  document.querySelectorAll('.topbar').forEach(t => { t.classList.remove('acabando'); t.innerHTML = '⏰ <span>Oferta válida <b>somente hoje</b></span>'; });
-}
-function tic() {
-  if (expirou) return;
-  const s = Math.max(0, Math.floor((fimT - Date.now()) / 1000));
-  if (s === 0) return hoje();
-  document.querySelectorAll('[data-relogio]').forEach(r => { const v = [Math.floor(s / 60), s % 60]; [...r.children].forEach((el, i) => el.firstChild.nodeValue = z(v[i])); });
-  document.querySelectorAll('.topbar').forEach(t => t.classList.toggle('acabando', s < 300));
-}
-tic(); setInterval(tic, 1000);
+try {
+  let inicio = Date.now();
+  try { inicio = +localStorage.getItem('pisc_inicio29') || Date.now(); localStorage.setItem('pisc_inicio29', inicio); } catch (e) {}
+  const fimT = inicio + CONFIG.minutos * 60000, z = n => String(n).padStart(2, '0');
+  let expirou = false;
+  function hoje() {
+    if (expirou) return; expirou = true;
+    document.querySelectorAll('.topbar').forEach(t => { t.classList.remove('acabando'); t.innerHTML = '⏰ <span>Oferta válida <b>somente hoje</b></span>'; });
+  }
+  function tic() {
+    if (expirou) return;
+    const s = Math.max(0, Math.floor((fimT - Date.now()) / 1000));
+    if (s === 0) return hoje();
+    document.querySelectorAll('[data-relogio]').forEach(r => { const v = [Math.floor(s / 60), s % 60]; [...r.children].forEach((el, i) => el.firstChild.nodeValue = z(v[i])); });
+    document.querySelectorAll('.topbar').forEach(t => t.classList.toggle('acabando', s < 300));
+  }
+  tic(); setInterval(tic, 1000);
+} catch (e) {}
 
 // VSL: não compete com a abertura da página; inicia mudo logo após carregar, toque liga o som do início
-const vsl = $('vsl'), vv = $('vslv');
-const iniciaVsl = () => { if (vv.paused && vv.muted) vv.play().catch(() => {}); };
-if (document.readyState === 'complete') setTimeout(iniciaVsl, 100);
-else window.addEventListener('load', () => setTimeout(iniciaVsl, 100), { once: true });
-$('som').onclick = () => { ev('vsl_ligou_som'); vv.muted = false; vv.loop = false; vv.currentTime = 0; vv.play().catch(() => {}); vsl.classList.add('tocando'); };
-vv.addEventListener('click', () => { if (!vv.muted) vv.paused ? vv.play().catch(() => {}) : vv.pause(); });
+try {
+  const vsl = $('vsl'), vv = $('vslv');
+  if (vsl && vv) {
+    const iniciaVsl = () => { if (vv.paused && vv.muted) vv.play().catch(() => {}); };
+    if (document.readyState === 'complete') setTimeout(iniciaVsl, 100);
+    else window.addEventListener('load', () => setTimeout(iniciaVsl, 100), { once: true });
+    $('som').onclick = () => { ev('vsl_ligou_som'); vv.muted = false; vv.loop = false; vv.currentTime = 0; vv.play().catch(() => {}); vsl.classList.add('tocando'); };
+    vv.addEventListener('click', () => { if (!vv.muted) vv.paused ? vv.play().catch(() => {}) : vv.pause(); });
+  }
+} catch (e) {}
 
-if (CONFIG.prazoOferta) document.querySelectorAll('[data-prazo]').forEach(p => { p.textContent = '🏷️ Oferta de lançamento válida até ' + CONFIG.prazoOferta; p.hidden = false; });
+try {
+  if (CONFIG.prazoOferta) document.querySelectorAll('[data-prazo]').forEach(p => { p.textContent = '🏷️ Oferta de lançamento válida até ' + CONFIG.prazoOferta; p.hidden = false; });
+} catch (e) {}
 
 // carrosséis: passam automaticamente a cada 2,8 s sempre para a esquerda, com arraste, setas e pontinhos
-document.querySelectorAll('.car').forEach(c => {
-  const p = c.querySelector('.pista'), pts = c.querySelector('.pts');
-  const orig = [...p.children], n = orig.length;
-  if (!n) return;
-  pts.innerHTML = '<i></i>'.repeat(n);
-  if (n <= 3) c.classList.add('sem-clone-desk');
-  const clones = Math.min(n, 3);
-  for (let i = 0; i < clones; i++) {
-    const cl = orig[i].cloneNode(true);
-    cl.setAttribute('data-clone', '1');
-    cl.setAttribute('aria-hidden', 'true');
-    p.appendChild(cl);
-  }
-  const passo = () => {
-    if (p.children.length > 1) {
-      const d = p.children[1].offsetLeft - p.children[0].offsetLeft;
-      if (d > 0) return d;
-    }
-    return p.children[0].getBoundingClientRect().width + 12;
-  };
-  const salto = left => {
-    p.style.scrollSnapType = 'none';
-    p.style.scrollBehavior = 'auto';
-    p.scrollLeft = left;
-    void p.offsetWidth;
-    p.style.scrollSnapType = '';
-    p.style.scrollBehavior = '';
-  };
-  const up = () => {
-    const s = passo() || 1;
-    const i = ((Math.round(p.scrollLeft / s) % n) + n) % n;
-    [...pts.children].forEach((x, k) => x.classList.toggle('on', k === i));
-  };
-  p.addEventListener('scroll', up, { passive: true });
-  up();
-
-  let pausado = false, ultimoToque = 0, resetTimer;
-  const pausa = () => { pausado = true; clearTimeout(resetTimer); };
-  const retoma = () => { pausado = false; ultimoToque = Date.now(); };
-  c.addEventListener('touchstart', pausa, { passive: true });
-  c.addEventListener('pointerdown', pausa);
-  c.addEventListener('mouseenter', pausa);
-  ['touchend', 'touchcancel', 'pointerup', 'pointercancel', 'mouseleave'].forEach(ev => c.addEventListener(ev, retoma, { passive: true }));
-
-  const avanca = () => {
-    const s = passo(), ciclo = n * s;
-    if (p.scrollLeft >= ciclo - 6) salto(p.scrollLeft - ciclo);
-    const destino = (Math.round(p.scrollLeft / s) + 1) * s;
-    p.scrollTo({ left: destino, behavior: 'smooth' });
-    clearTimeout(resetTimer);
-    if (destino >= ciclo - 6) {
-      resetTimer = setTimeout(() => {
-        if (!pausado && p.scrollLeft >= ciclo - 6) salto(p.scrollLeft - ciclo);
-      }, 650);
-    }
-  };
-
-  c.querySelector('.seta.d').onclick = () => { ultimoToque = Date.now(); avanca(); };
-  c.querySelector('.seta.e').onclick = () => {
-    ultimoToque = Date.now();
-    const s = passo(), ciclo = n * s;
-    if (p.scrollLeft <= 6) salto(ciclo);
-    p.scrollBy({ left: -s, behavior: 'smooth' });
-  };
-
-  setInterval(() => {
-    if (document.hidden || pausado || Date.now() - ultimoToque < 2800) return;
-    if (p.scrollWidth <= p.clientWidth + 4) return;
-    avanca();
-  }, 2800);
-});
-
-// eventos no Clarity (para ver onde a pessoa desiste)
-const ev = (n) => { try { window.clarity && clarity('event', n); } catch (e) {} };
-document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', () => ev('checkout_' + a.dataset.checkout)));
-document.querySelectorAll('a[href="#planos"]').forEach(a => a.addEventListener('click', () => ev('botao_ver_planos')));
-let viuPlanos = false;
-new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !viuPlanos) { viuPlanos = true; ev('viu_planos'); } })).observe(document.getElementById('planos'));
-
-
-// Meta Pixel: InitiateCheckout no clique de cada botão de checkout (espera 300 ms antes de ir)
-const PLANOS = {
-  basico:   { value: 27.90, content_name: 'Piscina Limpinha - Básico' },
-  completo: { value: 37.90, content_name: 'Piscina Limpinha - Completo' },
-  upgrade:  { value: 32.90, content_name: 'Piscina Limpinha - Completo (pop-up do Básico)' },
-  saida:    { value: 19.90, content_name: 'Piscina Limpinha - Completo (pop-up de saída)' }
-};
-document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', e => {
-  const p = PLANOS[a.dataset.checkout]; if (!p) return;
-  e.preventDefault();
-  try { window.fbq && fbq('track', 'InitiateCheckout', { value: p.value, currency: 'BRL', content_name: p.content_name, content_type: 'product' }); } catch (err) {}
-  const destino = CONFIG.checkout[a.dataset.checkout] + location.search;
-  setTimeout(() => { location.href = destino; }, 300);
-}));
-
-// links internos (#planos etc.) rolam a página sem mudar o endereço, para não confundir com o "voltar"
-document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-  const id = a.getAttribute('href').slice(1); if (!id) return;
-  const alvo = document.getElementById(id); if (!alvo) return;
-  e.preventDefault(); alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}));
-
-// ===== POP-UPS =====
-const abre = id => { ev(id === 'mUp' ? 'popup_upsell_aberto' : 'popup_saida_aberto'); $(id).hidden = false; document.body.style.overflow = 'hidden'; };
-const fecha = m => { m.hidden = true; document.body.style.overflow = ''; };
-document.querySelectorAll('.modal').forEach(m => {
-  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-fecha]')) { e.preventDefault(); fecha(m); } });
-});
-let indoPagar = false;
-document.querySelectorAll('[data-upsell]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ev('clicou_basico'); abre('mUp'); }));
-document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', () => { indoPagar = true; }));
-// 2) saída: só quando a pessoa tenta sair. Aparece uma vez por visita; na segunda tentativa ela sai normalmente.
-let saidaMostrada = false;
-try { saidaMostrada = sessionStorage.getItem('pisc_saida_vista') === '1'; } catch (e) {}
-const mostraSaida = () => {
-  if (saidaMostrada || indoPagar) return false;
-  document.querySelectorAll('.modal').forEach(m => m.hidden = true);
-  saidaMostrada = true; try { sessionStorage.setItem('pisc_saida_vista', '1'); } catch (e) {}
-  abre('mSai'); return true;
-};
-// celular: 45 s parada sem tocar nem rolar também conta como intenção de sair
-if (matchMedia('(pointer:coarse)').matches) {
-  let tInat; const reset = () => { clearTimeout(tInat); tInat = setTimeout(mostraSaida, 45000); };
-  ['touchstart', 'scroll'].forEach(e => addEventListener(e, reset, { passive: true })); reset();
-}
-// celular: botão "voltar"
 try {
-  history.pushState({ pisc: 1 }, '', location.href);
-  addEventListener('popstate', e => {
-    if (location.hash) return;            // mudança de âncora, não é saída
-    if (!mostraSaida()) history.back();
+  document.querySelectorAll('.car').forEach(c => {
+    try {
+      const p = c.querySelector('.pista'), pts = c.querySelector('.pts');
+      const orig = [...p.children], n = orig.length;
+      if (!n) return;
+      pts.innerHTML = '<i></i>'.repeat(n);
+      if (n <= 3) c.classList.add('sem-clone-desk');
+      const clones = Math.min(n, 3);
+      for (let i = 0; i < clones; i++) {
+        const cl = orig[i].cloneNode(true);
+        cl.setAttribute('data-clone', '1');
+        cl.setAttribute('aria-hidden', 'true');
+        p.appendChild(cl);
+      }
+      const passo = () => {
+        if (p.children.length > 1) {
+          const d = p.children[1].offsetLeft - p.children[0].offsetLeft;
+          if (d > 0) return d;
+        }
+        return p.children[0].getBoundingClientRect().width + 12;
+      };
+      const salto = left => {
+        p.style.scrollSnapType = 'none';
+        p.style.scrollBehavior = 'auto';
+        p.scrollLeft = left;
+        void p.offsetWidth;
+        p.style.scrollSnapType = '';
+        p.style.scrollBehavior = '';
+      };
+      const up = () => {
+        const s = passo() || 1;
+        const i = ((Math.round(p.scrollLeft / s) % n) + n) % n;
+        [...pts.children].forEach((x, k) => x.classList.toggle('on', k === i));
+      };
+      p.addEventListener('scroll', up, { passive: true });
+      up();
+
+      let pausado = false, ultimoToque = 0, resetTimer;
+      const pausa = () => { pausado = true; clearTimeout(resetTimer); };
+      const retoma = () => { pausado = false; ultimoToque = Date.now(); };
+      c.addEventListener('touchstart', pausa, { passive: true });
+      c.addEventListener('pointerdown', pausa);
+      c.addEventListener('mouseenter', pausa);
+      ['touchend', 'touchcancel', 'pointerup', 'pointercancel', 'mouseleave'].forEach(ev => c.addEventListener(ev, retoma, { passive: true }));
+
+      const avanca = () => {
+        const s = passo(), ciclo = n * s;
+        if (p.scrollLeft >= ciclo - 6) salto(p.scrollLeft - ciclo);
+        const destino = (Math.round(p.scrollLeft / s) + 1) * s;
+        p.scrollTo({ left: destino, behavior: 'smooth' });
+        clearTimeout(resetTimer);
+        if (destino >= ciclo - 6) {
+          resetTimer = setTimeout(() => {
+            if (!pausado && p.scrollLeft >= ciclo - 6) salto(p.scrollLeft - ciclo);
+          }, 650);
+        }
+      };
+
+      c.querySelector('.seta.d').onclick = () => { ultimoToque = Date.now(); avanca(); };
+      c.querySelector('.seta.e').onclick = () => {
+        ultimoToque = Date.now();
+        const s = passo(), ciclo = n * s;
+        if (p.scrollLeft <= 6) salto(ciclo);
+        p.scrollBy({ left: -s, behavior: 'smooth' });
+      };
+
+      setInterval(() => {
+        if (document.hidden || pausado || Date.now() - ultimoToque < 2800) return;
+        if (p.scrollWidth <= p.clientWidth + 4) return;
+        avanca();
+      }, 2800);
+    } catch (e) {}
   });
 } catch (e) {}
-// computador: mouse saindo pelo topo da janela (indo fechar a aba ou trocar de endereço)
-document.addEventListener('mouseout', e => {
-  if (!e.relatedTarget && e.clientY <= 0 && matchMedia('(pointer:fine)').matches) mostraSaida();
-});
+
+// eventos no Clarity (para ver onde a pessoa desiste)
+try {
+  document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', () => ev('checkout_' + a.dataset.checkout)));
+  document.querySelectorAll('a[href="#planos"]').forEach(a => a.addEventListener('click', () => ev('botao_ver_planos')));
+  let viuPlanos = false;
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !viuPlanos) { viuPlanos = true; ev('viu_planos'); } })).observe(document.getElementById('planos'));
+} catch (e) {}
+
+// Meta Pixel: InitiateCheckout no clique de cada botão de checkout (espera 300 ms antes de ir)
+try {
+  const PLANOS = {
+    basico:   { value: 27.90, content_name: 'Piscina Limpinha - Básico' },
+    completo: { value: 37.90, content_name: 'Piscina Limpinha - Completo' },
+    upgrade:  { value: 32.90, content_name: 'Piscina Limpinha - Completo (pop-up do Básico)' },
+    saida:    { value: 19.90, content_name: 'Piscina Limpinha - Completo (pop-up de saída)' }
+  };
+  document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', e => {
+    const p = PLANOS[a.dataset.checkout]; if (!p) return;
+    e.preventDefault();
+    try { window.fbq && fbq('track', 'InitiateCheckout', { value: p.value, currency: 'BRL', content_name: p.content_name, content_type: 'product' }); } catch (err) {}
+    const destino = CONFIG.checkout[a.dataset.checkout] + location.search;
+    setTimeout(() => { location.href = destino; }, 300);
+  }));
+} catch (e) {}
+
+// links internos (#planos etc.) rolam a página sem mudar o endereço, para não confundir com o "voltar"
+try {
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1); if (!id) return;
+    const alvo = document.getElementById(id); if (!alvo) return;
+    e.preventDefault(); alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+} catch (e) {}
+
+// ===== POP-UPS =====
+try {
+  const abre = id => { ev(id === 'mUp' ? 'popup_upsell_aberto' : 'popup_saida_aberto'); $(id).hidden = false; document.body.style.overflow = 'hidden'; };
+  const fecha = m => { m.hidden = true; document.body.style.overflow = ''; };
+  document.querySelectorAll('.modal').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-fecha]')) { e.preventDefault(); fecha(m); } });
+  });
+  let indoPagar = false;
+  document.querySelectorAll('[data-upsell]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ev('clicou_basico'); abre('mUp'); }));
+  document.querySelectorAll('[data-checkout]').forEach(a => a.addEventListener('click', () => { indoPagar = true; }));
+  // 2) saída: só quando a pessoa tenta sair. Aparece uma vez por visita; na segunda tentativa ela sai normalmente.
+  let saidaMostrada = false;
+  try { saidaMostrada = sessionStorage.getItem('pisc_saida_vista') === '1'; } catch (e) {}
+  const mostraSaida = () => {
+    if (saidaMostrada || indoPagar) return false;
+    document.querySelectorAll('.modal').forEach(m => m.hidden = true);
+    saidaMostrada = true; try { sessionStorage.setItem('pisc_saida_vista', '1'); } catch (e) {}
+    abre('mSai'); return true;
+  };
+  // celular: 45 s parada sem tocar nem rolar também conta como intenção de sair
+  if (matchMedia('(pointer:coarse)').matches) {
+    let tInat; const reset = () => { clearTimeout(tInat); tInat = setTimeout(mostraSaida, 45000); };
+    ['touchstart', 'scroll'].forEach(e => addEventListener(e, reset, { passive: true })); reset();
+  }
+  // celular: botão "voltar"
+  try {
+    history.pushState({ pisc: 1 }, '', location.href);
+    addEventListener('popstate', e => {
+      if (location.hash) return;            // mudança de âncora, não é saída
+      if (!mostraSaida()) history.back();
+    });
+  } catch (e) {}
+  // computador: mouse saindo pelo topo da janela (indo fechar a aba ou trocar de endereço)
+  document.addEventListener('mouseout', e => {
+    if (!e.relatedTarget && e.clientY <= 0 && matchMedia('(pointer:fine)').matches) mostraSaida();
+  });
+} catch (e) {}
 
 // seções aparecendo ao rolar
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll('.aparece').forEach(el => io.observe(el));
+try {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.aparece').forEach(el => io.observe(el));
+} catch (e) {}
 
-// botão fixo: aparece depois do topo e some nos planos
-const fixo = $('fixo'), planos = $('planos');
-addEventListener('scroll', () => { const r = planos.getBoundingClientRect(); fixo.classList.toggle('on', scrollY > 650 && !(r.top < innerHeight && r.bottom > 0)); }, { passive: true });
+// barra fixa (celular): aparece após o botão do topo sair da tela e some enquanto #planos ou .fecho estiverem visíveis
+try {
+  const fixo = $('fixo'), btnTopo = document.querySelector('header.hero .btn'), planos = $('planos'), fecho = document.querySelector('section.fecho');
+  if (fixo) {
+    const fixoBtn = fixo.querySelector('.btn');
+    if (fixoBtn) fixoBtn.addEventListener('click', () => { if (typeof ev === 'function') ev('barra_fixa_click'); });
+    if (btnTopo && planos && fecho && 'IntersectionObserver' in window) {
+      let topoSaiu = false, planosVis = false, fechoVis = false;
+      const atualizaFixo = () => fixo.classList.toggle('on', topoSaiu && !planosVis && !fechoVis);
+      new IntersectionObserver(es => {
+        es.forEach(e => { topoSaiu = !e.isIntersecting && e.boundingClientRect.top < 0; });
+        atualizaFixo();
+      }, { threshold: 0 }).observe(btnTopo);
+      new IntersectionObserver(es => {
+        es.forEach(e => { planosVis = e.isIntersecting; });
+        atualizaFixo();
+      }, { threshold: 0 }).observe(planos);
+      new IntersectionObserver(es => {
+        es.forEach(e => { fechoVis = e.isIntersecting; });
+        atualizaFixo();
+      }, { threshold: 0 }).observe(fecho);
+    }
+  }
+} catch (e) {}
 </script>
 </body>
 </html>
